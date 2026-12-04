@@ -5,7 +5,7 @@ export function canvasPolyfill(global: typeof globalThis) {
     global.document = {
       createElement: (tag: string) => {
         if (tag.toLowerCase() === "canvas") {
-          return createCanvas(64, 64);
+          return Object.assign(createCanvas(64, 64), { style: {} });
         }
         throw new Error(`createElement called for unsupported tag: ${tag}`);
       },

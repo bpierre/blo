@@ -68,6 +68,6 @@ BLO_BENCH_PORT=5180 pnpm run bench:browser
 ```
 
 Changing Rust, TypeScript, or dependency versions requires rerunning the command
-to rebuild. HTML and CSS edits need only a reload. The existing
-all-library CLI benchmark remains in `benchmark/index.ts`; the separate
+to rebuild. HTML and CSS edits need only a reload. The
+all-library CLI benchmark in `benchmark/index.ts` uses the same adapters and image size. The separate
 Rust/Wasm CLI experiment still benchmarks all three Blo APIs.

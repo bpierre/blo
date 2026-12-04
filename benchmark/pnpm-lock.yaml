@@ -18,8 +18,8 @@ importers:
         specifier: ^19.0.4
         version: 19.0.4(@types/react@19.0.12)
       blo:
-        specifier: latest
-        version: 2.0.0
+        specifier: link:..
+        version: link:..
       blockies-react-svg:
         specifier: ^0.0.13
         version: 0.0.13(react@19.0.0)
@@ -32,9 +32,6 @@ importers:
       ethereum-blockies-base64:
         specifier: ^1.0.2
         version: 1.0.2
-      mitata:
-        specifier: ^1.0.34
-        version: 1.0.34
       rand-seed:
         specifier: ^2.1.7
         version: 2.1.7
@@ -218,9 +215,6 @@ packages:
   bl@4.1.0:
     resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==}
 
-  blo@2.0.0:
-    resolution: {integrity: sha512-VUUr1+vWisNSaHVswkbPbk1+GhygClKILkGchae7nsyuJ4ZVz5l1hEW4eR5F/ly/asM5vzigYGXjPnvrd//CVg==}
-
   blockies-react-svg@0.0.13:
     resolution: {integrity: sha512-w3Upvq5xnO2m0KEf4QhExLDpPMlJZes0Oi5e1EaILTpU+TtDGipoqxJuGGMhFHl2Qg7cuw4P1pAgEMy+Y3nZrg==}
     peerDependencies:
@@ -297,9 +291,6 @@ packages:
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
-
-  mitata@1.0.34:
-    resolution: {integrity: sha512-Mc3zrtNBKIMeHSCQ0XqRLo1vbdIx1wvFV9c8NJAiyho6AjNfMY8bVhbS12bwciUdd1t4rj8099CH3N3NFahaUA==}
 
   mkdirp-classic@0.5.3:
     resolution: {integrity: sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==}
@@ -496,8 +487,6 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  blo@2.0.0: {}
-
   blockies-react-svg@0.0.13(react@19.0.0):
     dependencies:
       react: 19.0.0
@@ -583,8 +572,6 @@ snapshots:
   mimic-response@3.1.0: {}
 
   minimist@1.2.8: {}
-
-  mitata@1.0.34: {}
 
   mkdirp-classic@0.5.3: {}
 

@@ -9,7 +9,7 @@
 ## Features
 
 - 🐥 **Small**: **[0.7 kB](https://bundlejs.com/?bundle&q=blo)** gzipped, even less with tree shaking.
-- 💥 **Fast**: **[more than 9x faster](#benchmark)** than other blockies libraries.
+- 💥 **Fast**: **[399,000 icons per second](#benchmark)** in our Bun benchmark, about 5.7× the throughput of the next-fastest external library.
 - 🔍 **Optimized**: Leverages SVG to generate compact and sharp images at any size.
 - 💆 **Simple**: Focuses on Ethereum identicons only, allowing for a simpler API.
 - 🗂 **Typed**: Ships with [TypeScript definitions](#types).
@@ -20,15 +20,15 @@
 
 | Library                               | Operations/sec[^1] | Size                                                                                                       | Types                                        | Environment[^2]                                | Rendering |
 | ------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------- | --------: |
-| <b>blo</b>                            |         💥 418,951 | [![](https://img.shields.io/badge/0.66kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)                      | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>blo/wasm (experimental)</nobr>  |       💥💥 973,137 | [![](https://img.shields.io/badge/3.41kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>ethereum-blockies-base64</nobr> |              1,330 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
-| <nobr>blockies-react-svg</nobr>       |             43,088 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
-| <nobr>@download/blockies</nobr>       |                 66 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%6ead0a%2Fblockies)       | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>blockies-ts</nobr>              |                104 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>react-blockies</nobr>           |              3,927 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
+| <b>blo</b>                            |         💥 399,419 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)                      | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>blo/wasm (experimental)</nobr>  |       💥💥 757,782 | [![](https://img.shields.io/badge/3.42kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>ethereum-blockies-base64</nobr> |              1,697 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
+| <nobr>blockies-react-svg</nobr>       |             70,354 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
+| <nobr>@download/blockies</nobr>       |              1,763 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%6ead0a%2Fblockies)       | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>blockies-ts</nobr>              |              1,706 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>react-blockies</nobr>           |              1,709 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
 
-[^1]: Operations/sec are calculated from the average times in the [benchmark](#benchmark) below (higher is better). Wasm initialization is excluded.
+[^1]: Operations/sec are calculated from the median sample times in the [benchmark](#benchmark) below (higher is better). Wasm initialization is excluded.
 [^2]: The term “all” refers to libraries that are framework agnostic and that run in browsers, Bun and Node.js.
 [^3]: Measured locally with esbuild and gzip, importing `blo` and `init` from `blo/wasm`.
 
@@ -183,36 +183,25 @@ blo is short for blockies, which is the name of [the original library](https://g
 
 ## Benchmark
 
-This benchmark attempts to use the fastest possible way to generate a data URI representing an Ethereum identicon, for each of the libraries compared. Wasm is initialized before measurement.
+Each library generates a data URI for the same 8×8 identicon at 128×128 pixels. The CLI
+checks output dimensions and PNG pixel layouts first. It warms each library on 1,024
+addresses, then measures seven samples of 4,096 fresh addresses. Each library sees
+the same addresses in each sample, and the starting library rotates. Timings include
+consuming each returned string. Address generation and Wasm initialization happen
+before timing.
 
-Run `pnpm run build` and `pnpm --dir benchmark install` before running the comparison.
+Run `pnpm run build`, `pnpm --dir benchmark install`, then `pnpm --dir benchmark bench`.
+The following measurements used Bun 1.4.5 on Linux x64 and an AMD Ryzen 7 PRO 7840U.
 
-```
-$ pnpm --dir benchmark bench
-
-clk: ~2.21 GHz
-cpu: AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics
-runtime: bun 1.4.0 (x64-linux)
-
-benchmark                   avg (min … max) p75 / p99    (min … top 1%)
-------------------------------------------- -------------------------------
-blo                            2.39 µs/iter   2.47 µs   3.85 µs ▃█▄▃▂▁▁▁▁▁▁
-blo/wasm                       1.03 µs/iter   1.11 µs   1.41 µs ▂██▆▃▅▄▂▂▁▁
-@download/blockies            15.25 ms/iter  15.06 ms  27.17 ms ▅▅█▁▁▁▂▁▁▁▁
-blockies-react-svg            23.21 µs/iter  26.03 µs  75.90 µs ▂█▅▃▂▂▁▁▁▁▁
-blockies-ts                    9.66 ms/iter   9.81 ms  12.53 ms ▄▆█▆▃▁▂▂▁▂▃
-ethereum-blockies-base64     751.89 µs/iter   1.03 ms   1.70 ms ▅█▆▅▃▃▄▂▂▂▁
-react-blockies               254.63 µs/iter 269.46 µs 465.67 µs ▂▇█▅▃▂▁▁▁▁▁
-
-summary
-  blo/wasm
-   2.32x faster than blo
-   22.59x faster than blockies-react-svg
-   247.79x faster than react-blockies
-   731.69x faster than ethereum-blockies-base64
-   9401.36x faster than blockies-ts
-   14836.35x faster than @download/blockies
-```
+| Library                 | Median µs/icon |
+| ----------------------- | -------------: |
+| blo                     |          2.504 |
+| blo/wasm                |          1.320 |
+| ethereum-blockies-base64 |        589.306 |
+| blockies-react-svg      |         14.214 |
+| @download/blockies      |        567.367 |
+| blockies-ts             |        586.254 |
+| react-blockies          |        585.011 |
 
 See [./benchmark](./benchmark) for the benchmark code.
 
