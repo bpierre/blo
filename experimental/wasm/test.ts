@@ -118,8 +118,10 @@ async function main() {
   }
 
   const raw = new WebAssembly.Instance(module).exports as WebAssembly.Exports & {
+    memory: WebAssembly.Memory;
     render(seedLength: number, sizeLength: number, mode: number): number;
   };
+  assert.ok(raw.memory.buffer.byteLength <= 256 * 1024, "Initial Wasm memory fits in 256 KiB");
   assert.throws(() => raw.render(65537, 2, 2), WebAssembly.RuntimeError);
   assert.throws(() => raw.render(42, 33, 2), WebAssembly.RuntimeError);
   assert.throws(() => raw.render(42, 2, 3), WebAssembly.RuntimeError);

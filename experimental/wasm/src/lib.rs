@@ -118,6 +118,12 @@ fn svg(image: &Image, size: &[u8], output: &mut [u8]) -> usize {
     out.push(b"\" height=\"");
     out.push(size);
     out.push(b"\">");
+    // Each set bit selects one mirrored pair in drawing order.
+    let (mut main_mask, mut spot_mask) = (0u32, 0u32);
+    for (i, &pixel) in image.pixels.iter().enumerate() {
+        main_mask |= ((pixel == 1) as u32) << i;
+        spot_mask |= ((pixel == 2) as u32) << i;
+    }
     for (index, color) in image.palette.iter().enumerate() {
         out.push(b"<path fill=\"hsl(");
         out.number(color[0]);
@@ -129,10 +135,10 @@ fn svg(image: &Image, size: &[u8], output: &mut [u8]) -> usize {
         if index == 0 {
             out.push(b"M0,0H8V8H0z");
         } else {
-            for (i, &pixel) in image.pixels.iter().enumerate() {
-                if pixel == index as u8 {
-                    out.push(&SQUARES[i]);
-                }
+            let mut mask = if index == 1 { main_mask } else { spot_mask };
+            while mask != 0 {
+                out.push(&SQUARES[mask.trailing_zeros() as usize]);
+                mask &= mask - 1;
             }
         }
         out.push(b"\"/>");
