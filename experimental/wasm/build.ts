@@ -11,11 +11,15 @@ import { gzipSync } from "node:zlib";
 
 const directory = fileURLToPath(new URL(".", import.meta.url));
 execFileSync("cargo", [
-  "build",
+  "rustc",
   "--release",
   "--target",
   "wasm32-unknown-unknown",
   "--offline",
+  "--",
+  // Scratch buffers live in static memory. Rendering needs only a small stack.
+  "-C",
+  "link-arg=-zstack-size=65536",
 ], {
   cwd: directory,
   stdio: "inherit",

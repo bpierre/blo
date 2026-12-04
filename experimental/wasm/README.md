@@ -35,7 +35,8 @@ run `pnpm run bench:browser`.
 ## Tradeoffs
 
 Run the browser comparison for performance on your engine. Initialization is
-measured separately.
+measured separately. The module starts with 256 KiB of linear memory, including
+a 64 KiB stack and the fixed input and output buffers.
 
 A minified browser bundle of `blo` and `init` measured 3.4 kB gzipped, compared
 with 0.7 kB for JavaScript `blo`. Seeds are limited to 65,536 UTF-16 code units
