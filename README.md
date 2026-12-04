@@ -32,6 +32,8 @@
 [^2]: The term “all” refers to libraries that are framework agnostic and that run in browsers, Bun and Node.js.
 [^3]: Measured locally with esbuild and gzip, importing `blo` and `init` from `blo/wasm`.
 
+In the [browser benchmark](./benchmark/browser), **Sample** shows one shared address across all libraries and updates after each sample. **Example** stays fixed. Hover over either icon to see its address.
+
 ## Getting Started
 
 ```sh
