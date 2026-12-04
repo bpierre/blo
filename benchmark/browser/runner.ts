@@ -52,7 +52,8 @@ export async function calibrate(
   signal: AbortSignal,
   preview: Preview,
 ) {
-  let count = 256;
+  // Yield after the first icon even when a canvas implementation is slow.
+  let count = 1;
   while (true) {
     const result = await measureSample(fn, nextAddresses(count), signal, {
       preview,

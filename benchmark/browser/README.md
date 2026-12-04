@@ -56,7 +56,8 @@ internal cache from substituting lookups for icon generation. Both Blo implement
 are checked for identical output before benchmarking and matching checksums
 when run together.
 
-DOM canvas APIs require the main browser thread. The runner yields between
+DOM canvas APIs require the main browser thread. Warmup starts with one icon,
+yields, and grows the batch until it can measure generation reliably. The runner yields between
 calibrated batches targeting 50 ms so previews and Stop remain responsive. Yields,
 address generation, and preview updates are excluded from timings. Keep the tab
 visible and use larger sample counts for more stable measurements.
