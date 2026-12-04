@@ -6,19 +6,14 @@ function renderImage([data, palette]) {
   let output = "";
   const currentLine = [];
 
+  const squares = palette.map(([hue, saturation, lightness]) => {
+    const rgb = hsl2rgb(hue, saturation / 100, lightness / 100);
+    const [r, g, b] = rgb.map((value) => Math.floor(value * 255));
+    return `\x1b[48;2;${r};${g};${b}m${" ".repeat(SQUARE_WIDTH)}\x1b[0m`;
+  });
+
   for (let i = 0; i < data.length; i++) {
-    const color = hsl2rgb(
-      palette[data[i]][0],
-      palette[data[i]][1] / 100,
-      palette[data[i]][2] / 100,
-    );
-
-    const [r, g, b] = color.map((c) => Math.floor(c * 255));
-
-    currentLine[
-      i % 4
-    ] = `\x1b[48;2;${r};${g};${b}m${" ".repeat(SQUARE_WIDTH)}\x1b[0m`;
-
+    currentLine[i % 4] = squares[data[i]];
     if (i % 4 === 3) {
       output += currentLine.join("");
       output += currentLine.reverse().join("");
