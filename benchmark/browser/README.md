@@ -33,8 +33,8 @@ when available and the Wasm encoder otherwise. No CDN is needed.
 Use each row's **Run** button, or **Run all**. Select minimum calls per sample and
 sample count underneath. The runner calibrates actual call counts to target
 250 ms of generation per sample, so fast implementations aren't compared using
-just a few timer ticks. The left preview changes during the benchmark; the right
-preview keeps the original sample address. Score bars compare completed
+just a few timer ticks. After each completed sample, every row renders its first address in the **Sample**
+column. **Example** keeps the fixed reference address. Hover over either icon to see its address. Score bars compare completed
 throughput measurements. Stop discards incomplete results; JSON export includes
 only completed results, with their raw sample timings, actual call counts, batch
 sizes, and settings.

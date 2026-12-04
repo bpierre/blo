@@ -31,22 +31,11 @@ td {
   min-width: 100px;
   font-variant-numeric: tabular-nums;
 }
-.render-zone {
-  display: flex;
-  gap: 20px;
-}
-.render-zone div {
-  position: relative;
-  contain: strict;
+.preview img {
+  display: block;
   width: 64px;
   height: 64px;
   outline: 2px solid #000;
-}
-.render-zone img {
-  position: absolute;
-  inset: 0;
-  width: 64px;
-  height: 64px;
   image-rendering: pixelated;
 }
 .table-scroll {
