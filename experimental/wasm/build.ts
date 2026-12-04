@@ -44,19 +44,3 @@ writeFileSync(
     JSON.stringify(readFileSync(output).toString("latin1"))
   };\n`,
 );
-
-// Compile the CURRENT TypeScript sources for parity checks and benchmarking,
-// rather than accidentally measuring an old release in dist/ or node_modules/.
-const reference = new URL("dist/reference/", import.meta.url);
-execFileSync(process.execPath, [
-  fileURLToPath(new URL("../../node_modules/typescript/bin/tsc", import.meta.url)),
-  "--project",
-  fileURLToPath(new URL("../../tsconfig.json", import.meta.url)),
-  "--module",
-  "ES2022",
-  "--moduleResolution",
-  "Bundler",
-  "--outDir",
-  fileURLToPath(reference),
-], { cwd: directory, stdio: "inherit" });
-writeFileSync(new URL("package.json", reference), "{\"type\":\"module\"}\n");
