@@ -1,10 +1,8 @@
 import type { Address } from "blo";
 
 type Generator = (address: Address) => string;
-type Preview = (uri: string) => void;
 interface SampleOptions {
   batchSize?: number;
-  preview?: Preview;
   now?: () => number;
   yieldTask?: () => Promise<void>;
 }
@@ -22,24 +20,21 @@ export async function measureSample(
   signal: AbortSignal,
   {
     batchSize = corpus.length,
-    preview = () => {},
     now = () => performance.now(),
     yieldTask = yieldToBrowser,
   }: SampleOptions = {},
 ) {
   let elapsedMs = 0;
   let sum = 0;
-  let last = "";
   for (let i = 0; i < corpus.length;) {
     signal.throwIfAborted();
     const end = Math.min(corpus.length, i + batchSize);
     const start = now();
     for (; i < end; i++) {
-      last = fn(corpus[i]);
-      sum = (sum + last.length + last.charCodeAt(i % last.length)) | 0;
+      const uri = fn(corpus[i]);
+      sum = (sum + uri.length + uri.charCodeAt(i % uri.length)) | 0;
     }
     elapsedMs += now() - start;
-    preview(last);
     await yieldTask();
   }
   signal.throwIfAborted();
@@ -50,14 +45,11 @@ export async function calibrate(
   fn: Generator,
   nextAddresses: (count: number) => Address[],
   signal: AbortSignal,
-  preview: Preview,
 ) {
   // Yield after the first icon even when a canvas implementation is slow.
   let count = 1;
   while (true) {
-    const result = await measureSample(fn, nextAddresses(count), signal, {
-      preview,
-    });
+    const result = await measureSample(fn, nextAddresses(count), signal);
     if (result.elapsedMs >= BATCH_TARGET_MS || count === MAX_CALLS) {
       if (result.ns <= 0) {
         throw new Error("Browser timer is too coarse to measure this library");

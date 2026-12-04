@@ -9,7 +9,7 @@
 ## Features
 
 - 🐥 **Small**: **[0.7 kB](https://bundlejs.com/?bundle&q=blo)** gzipped, even less with tree shaking.
-- 💥 **Fast**: **[399,000 icons per second](#benchmark)** in our Bun benchmark, about 5.7× the throughput of the next-fastest external library.
+- 💥 **Fast**: **[~300k icons/sec in Chrome](#benchmark)**.
 - 🔍 **Optimized**: Leverages SVG to generate compact and sharp images at any size.
 - 💆 **Simple**: Focuses on Ethereum identicons only, allowing for a simpler API.
 - 🗂 **Typed**: Ships with [TypeScript definitions](#types).
@@ -20,15 +20,15 @@
 
 | Library                               | Operations/sec[^1] | Size                                                                                                       | Types                                        | Environment[^2]                                | Rendering |
 | ------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------- | --------: |
-| <b>blo</b>                            |         💥 399,419 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)                      | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>blo/wasm (experimental)</nobr>  |       💥💥 757,782 | [![](https://img.shields.io/badge/3.42kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>ethereum-blockies-base64</nobr> |              1,697 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
-| <nobr>blockies-react-svg</nobr>       |             70,354 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
-| <nobr>@download/blockies</nobr>       |              1,763 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%6ead0a%2Fblockies)       | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>blockies-ts</nobr>              |              1,706 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>react-blockies</nobr>           |              1,709 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
+| <b>blo</b>                            |         💥 329,742 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)                      | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>blo/wasm (experimental)</nobr>  |       💥💥 1,477,578 | [![](https://img.shields.io/badge/3.42kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>ethereum-blockies-base64</nobr> |              2,295 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
+| <nobr>blockies-react-svg</nobr>       |             61,425 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
+| <nobr>@download/blockies</nobr>       |              1,171 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%6ead0a%2Fblockies)       | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>blockies-ts</nobr>              |              1,217 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>react-blockies</nobr>           |              1,197 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
 
-[^1]: Operations/sec are calculated from the median sample times in the [benchmark](#benchmark) below (higher is better). Wasm initialization is excluded.
+[^1]: Median throughput in desktop Chrome. See the [benchmark](#benchmark) for the setup and raw results.
 [^2]: The term “all” refers to libraries that are framework agnostic and that run in browsers, Bun and Node.js.
 [^3]: Measured locally with esbuild and gzip, importing `blo` and `init` from `blo/wasm`.
 
@@ -183,31 +183,20 @@ blo is short for blockies, which is the name of [the original library](https://g
 
 ## Benchmark
 
-Each library generates a data URI for the same 8×8 identicon at 128×128 pixels. The CLI
-checks output dimensions and PNG pixel layouts first. It warms each library on 1,024
-addresses, then measures seven samples of 4,096 fresh addresses. Each library sees
-the same addresses in each sample, and the starting library rotates. Timings include
-consuming each returned string. Address generation and Wasm initialization happen
-before timing.
+The [library comparison](#library-comparison) uses Google Chrome 158.0.8127.88 on
+Linux x64 with an AMD Ryzen 7 PRO 7840U. Each library generates a 128×128 data URI
+from an 8×8 grid. The browser runner measures generation and consumes each result.
+Address generation, Wasm initialization, and displaying the icons happen outside
+the timed batches. The [Chrome results](./benchmark/browser/chrome-results.json)
+include all nine sample timings and output checksums for each library.
 
-Run `pnpm run build`, `pnpm --dir benchmark install`, then `pnpm --dir benchmark bench`.
-The following measurements used Bun 1.4.5 on Linux x64 and an AMD Ryzen 7 PRO 7840U.
+To reproduce, follow the [browser benchmark setup](./benchmark/browser), run
+`pnpm run bench:browser`, and open http://127.0.0.1:5174 in Chrome. Select **9**
+samples, keep the minimum at **1000** calls per sample, and click **Run all**.
+**Sample** shows the same address across all libraries and changes after each sample.
+**Example** stays fixed. Hover over either icon to see its address.
 
-| Library                 | Median µs/icon |
-| ----------------------- | -------------: |
-| blo                     |          2.504 |
-| blo/wasm                |          1.320 |
-| ethereum-blockies-base64 |        589.306 |
-| blockies-react-svg      |         14.214 |
-| @download/blockies      |        567.367 |
-| blockies-ts             |        586.254 |
-| react-blockies          |        585.011 |
-
-See [./benchmark](./benchmark) for the benchmark code.
-
-Run `pnpm run bench:browser` to open the
-[interactive browser benchmark](./benchmark/browser) at http://127.0.0.1:5174,
-with library comparisons and live previews.
+For the Bun comparison, run `pnpm --dir benchmark bench` after building the package.
 
 ## License
 

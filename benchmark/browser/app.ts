@@ -106,16 +106,9 @@ async function run(selected: readonly Benchmark[]) {
   busy(true);
   try {
     for (const benchmark of selected) {
-      const { name, generate, view } = benchmark;
+      const { name, generate } = benchmark;
       status.textContent = `Warming up ${name}…`;
-      const ns = await calibrate(
-        generate,
-        nextAddresses,
-        signal,
-        (uri) => {
-          view.live.src = uri;
-        },
-      );
+      const ns = await calibrate(generate, nextAddresses, signal);
       runs.push({
         benchmark,
         plan: samplePlan(ns, iterations),
@@ -150,12 +143,7 @@ async function run(selected: readonly Benchmark[]) {
           generate,
           corpus.slice(0, count),
           signal,
-          {
-            batchSize,
-            preview: (uri) => {
-              view.live.src = uri;
-            },
-          },
+          { batchSize },
         );
         if (result.ns <= 0) {
           throw new Error("Browser timer is too coarse to measure this library");
@@ -175,6 +163,12 @@ async function run(selected: readonly Benchmark[]) {
             );
           }
         }
+      }
+      // All timed prefixes share their first address. Update every preview
+      // after timing, including rows outside a single-library run.
+      for (const { name, generate, view } of benchmarks) {
+        view.live.src = generate(corpus[0]);
+        view.live.title = `${name}: ${corpus[0]}`;
       }
     }
     for (const { benchmark, plan, timings, checksums } of runs) {
@@ -215,15 +209,16 @@ function createBenchmark(
   const row = document.createElement("tr");
   row.dataset.library = name;
   row.innerHTML =
-    "<td class=\"score\"><div class=\"bar\"></div></td><td class=\"name\"></td><td class=\"result\">-</td><td><button class=\"run\" disabled>Run</button></td><td><div class=\"render-zone\"><div><img class=\"live\" alt=\"\"></div><div><img class=\"example\" alt=\"\"></div></div></td>";
+    "<td class=\"score\"><div class=\"bar\"></div></td><td class=\"name\"></td><td class=\"result\">-</td><td><button class=\"run\" disabled>Run</button></td><td class=\"preview\"><img class=\"live\" alt=\"\"></td><td class=\"preview\"><img class=\"example\" alt=\"\"></td>";
   element(".name", HTMLTableCellElement, row).textContent = name;
   const live = element(".live", HTMLImageElement, row);
   const sample = element(".example", HTMLImageElement, row);
   const button = element(".run", HTMLButtonElement, row);
   const image = generate(example);
   live.src = sample.src = image;
-  live.alt = `${name} benchmark icon`;
-  sample.alt = `${name} sample icon`;
+  live.title = sample.title = `${name}: ${example}`;
+  live.alt = `${name} sample icon`;
+  sample.alt = `${name} fixed example icon`;
   const benchmark: Benchmark = {
     name,
     generate,
