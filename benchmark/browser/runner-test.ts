@@ -1,7 +1,7 @@
 import type { Address } from "blo";
 import assert from "node:assert/strict";
 import { addresses, addressSequence } from "../../experimental/wasm/fixtures.js";
-import { measureSample, samplePlan } from "./runner.js";
+import { calibrate, measureSample, samplePlan } from "./runner.js";
 
 // Splitting corpus generation must retain the original fixture sequence and
 // keep calibration/sample inputs distinct, rather than restarting a cache hit.
@@ -65,6 +65,18 @@ await assert.rejects(
   { name: "AbortError" },
 );
 assert.equal(calls, 1000);
+
+// A Stop event queued during the first warmup icon runs at the first yield.
+const warmup = new AbortController();
+let warmupCalls = 0;
+await assert.rejects(
+  calibrate((address) => {
+    warmupCalls++;
+    return address;
+  }, next, warmup.signal, () => setTimeout(() => warmup.abort(), 0)),
+  { name: "AbortError" },
+);
+assert.equal(warmupCalls, 1);
 console.log(
   "Passed rounded-clock accuracy, fixture continuity, preview exclusion, and cancellation.",
 );
