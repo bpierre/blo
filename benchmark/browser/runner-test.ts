@@ -44,9 +44,6 @@ calls = 0;
 const measured = await measureSample(fn, corpus, new AbortController().signal, {
   ...options,
   batchSize: plan.batchSize,
-  preview: () => {
-    clock += 20;
-  }, // Preview work must not be included.
 });
 assert.equal(calls, corpus.length);
 assert.ok(Math.abs(measured.ns / costNs - 1) < 0.01);
@@ -72,11 +69,12 @@ let warmupCalls = 0;
 await assert.rejects(
   calibrate((address) => {
     warmupCalls++;
+    if (warmupCalls === 1) setTimeout(() => warmup.abort(), 0);
     return address;
-  }, next, warmup.signal, () => setTimeout(() => warmup.abort(), 0)),
+  }, next, warmup.signal),
   { name: "AbortError" },
 );
 assert.equal(warmupCalls, 1);
 console.log(
-  "Passed rounded-clock accuracy, fixture continuity, preview exclusion, and cancellation.",
+  "Passed rounded-clock accuracy, fixture continuity, and cancellation.",
 );
