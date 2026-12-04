@@ -6,9 +6,7 @@ import { createBloWasm } from "./index.js";
 
 async function main() {
   const packaged: typeof import("blo/wasm") = await import("blo/wasm");
-  const reference: typeof import("blo") = await import(
-    new URL("dist/reference/index.js", import.meta.url).href
-  );
+  const reference: typeof import("blo") = await import("blo");
 
   const bytes = readFileSync(new URL("dist/blo.wasm", import.meta.url));
   const module = await WebAssembly.compile(bytes);

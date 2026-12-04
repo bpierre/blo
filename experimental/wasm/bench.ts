@@ -8,9 +8,7 @@ import { type Generator, measure as measureRun, median } from "./measure.js";
 
 async function main() {
   const wasm: typeof import("blo/wasm") = await import("blo/wasm");
-  const reference: typeof import("blo") = await import(
-    new URL("dist/reference/index.js", import.meta.url).href
-  );
+  const reference: typeof import("blo") = await import("blo");
 
   const bytes = readFileSync(new URL("dist/blo.wasm", import.meta.url));
   const start = performance.now();
