@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "bench": "bun index.ts"
+    "bench": "bun libraries-test.ts && bun index.ts"
   },
   "devDependencies": {
     "esbuild": "^0.25.1"
@@ -12,12 +12,11 @@
     "@download/blockies": "^1.0.3",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
-    "blo": "latest",
+    "blo": "link:..",
     "blockies-react-svg": "^0.0.13",
     "blockies-ts": "^1.0.0",
     "canvas": "^3.1.0",
     "ethereum-blockies-base64": "^1.0.2",
-    "mitata": "^1.0.34",
     "rand-seed": "^2.1.7",
     "react-blockies": "^1.4.1",
     "typescript": "^5.4.4"

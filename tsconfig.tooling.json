@@ -31,7 +31,7 @@
   },
   "include": [
     "benchmark/browser/*.ts",
-    "benchmark/declarations.d.ts",
+    "benchmark/*.ts",
     "experimental/wasm/*.ts",
     "experimental/baseline/*.ts"
   ]

@@ -1,11 +1,10 @@
 import {
-  blo,
   calibrate,
+  init,
   libraries,
   measureSample,
   SAMPLE_TARGET_MS,
   samplePlan,
-  wasm,
 } from "/libraries.js";
 import { addresses, addressSequence } from "/wasm/fixtures.js";
 import { median } from "/wasm/measure.js";
@@ -275,21 +274,16 @@ download.addEventListener("click", () => {
 
 try {
   const start = performance.now();
-  wasm.init();
+  init();
   startupMs = performance.now() - start;
   for (const address of addresses(256)) {
-    const expected = blo(address);
-    if (expected !== wasm.blo(address)) {
+    const expected = libraries.blo(address);
+    if (expected !== libraries["blo/wasm"](address)) {
       throw new Error("blo and blo/wasm outputs differ");
     }
   }
-  const implementations = {
-    blo,
-    "blo/wasm": wasm.blo,
-    ...libraries,
-  };
   benchmarks.push(
-    ...Object.entries(implementations).map(([name, generate]) =>
+    ...Object.entries(libraries).map(([name, generate]) =>
       createBenchmark(name, generate)
     ),
   );

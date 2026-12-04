@@ -20,11 +20,6 @@ await build({
   define: { "process.env.NODE_ENV": "\"production\"" },
   minify: true,
   legalComments: "eof",
-  // Resolve the current built package, rather than benchmark/node_modules/blo.
-  alias: {
-    "blo": fileURLToPath(new URL("../../dist/esm/index.js", import.meta.url)),
-    "blo/wasm": fileURLToPath(new URL("../../dist/esm/wasm.js", import.meta.url)),
-  },
 });
 await build({
   entryPoints: {
