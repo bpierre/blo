@@ -40,7 +40,9 @@ jobs:
       - run: pnpm site:build
       # After the build, which generates the embedded Wasm module the check imports.
       - run: pnpm check:site
+      # Other branches only build and check, so a manual test run never publishes.
       - name: Commit to site-dist
+        if: github.event_name == 'release' || github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
