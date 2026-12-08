@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f0f0">
+  <title>blo: Fast + Sharp Ethereum Identicons</title>
+  <meta name="description" content="blo is a small and fast library to generate Ethereum identicons.">
+  <meta property="og:title" content="blo: Fast + Sharp Ethereum Identicons">
+  <meta property="og:description" content="blo is a small and fast library to generate Ethereum identicons.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root {
+  --bar-height: 24px;
+  --focus: #2563eb;
+  --surface: #141215;
+  --muted: #615d61;
+  --tint: #f0f0f0;
+  --wall-veil: rgb(246 244 239 / 25%);
+  font: 15px/1.5 "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  background: var(--surface);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; min-height: 100vh; isolation: isolate; padding: clamp(14px, 3vw, 46px); -webkit-user-select: none; user-select: none; }
+.wall-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #e8e4d8; touch-action: none; }
+#wall { position: absolute; top: 0; left: 0; display: block; image-rendering: pixelated; pointer-events: none; }
+.sheet { --pad: clamp(16px, 3vw, 28px); width: min(100%, 680px); background: white; color: var(--surface); border: 3px solid var(--surface); }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button svg { display: block; margin: auto; }
+header { display: flex; gap: 3px; border-bottom: 3px solid var(--surface); background: var(--surface); font-size: 13px; }
+header > a { background: white; }
+header > a:not(.brand) { align-content: center; min-height: 52px; padding: 12px 16px; font-weight: bold; }
+.brand { flex: 1; display: flex; align-items: center; padding-inline: var(--pad); }
+.brand svg { display: block; }
+h1,h2,p { margin: 0; }
+h1 { padding: 20px var(--pad); background: var(--tint); font-size: clamp(24px, 4.5vw, 32px); line-height: 1.15; letter-spacing: -.055em; text-wrap: balance; }
+.plus { position: relative; display: inline-block; width: round(.77em, 8px); height: round(.77em, 8px); vertical-align: -.025em; }
+.plus canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+h2 { font-size: 19px; line-height: 1.3; text-wrap: balance; }
+:where(a, button):focus-visible { outline: 4px solid var(--focus); outline-offset: 0; }
+:where(.copy, #replay, header > a, .chart-footer > a) { position: relative; }
+:where(.copy, #replay, header > a, .chart-footer > a):focus-visible { outline: none; }
+:where(.copy, #replay, header > a, .chart-footer > a):focus-visible::after {
+  /* Paint over the 3px gaps and borders around the cell, and 1px past them. */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -4px;
+  border: 4px solid var(--focus);
+  pointer-events: none;
+}
+.usage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px; margin: 0; border-block: 3px solid var(--surface); background: var(--surface); }
+.usage dt { display: flex; align-items: center; padding: 0 12px; background: var(--tint); font-size: 12px; font-weight: bold; }
+.usage dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 3px; }
+.usage dd > * { background: white; }
+.usage .example { min-width: 0; }
+.usage code { align-content: center; font: inherit; padding: 9px 16px; -webkit-user-select: text; user-select: text; }
+#install-command::before { content: "$ " / ""; color: var(--muted); }
+.usage-example { display: grid; min-width: 0; }
+.usage-call { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; width: 100%; min-width: 0; white-space: pre; }
+.call-result {
+  display: flex;
+  align-items: center;
+  /* The query measures the space available for the address alone. */
+  padding-inline-end: 2ch;
+  container: address / inline-size;
+}
+.call-result > * { flex: none; }
+#example-address { display: flex; }
+@container address (width < 42ch) {
+  /* Reserve the 0x prefix and ellipsis, then show equal numbers of digits. */
+  .address-start, .address-end {
+    --digits: round(down, calc((100cqw - 3ch) / 2), 1ch);
+    overflow: hidden;
+  }
+  .address-start { width: calc(2ch + var(--digits)); }
+  .address-cut::before { content: "…"; }
+  .address-end { display: flex; justify-content: flex-end; width: var(--digits); }
+}
+#manager { min-height: 24px; text-decoration: underline; text-underline-offset: .2em; }
+.usage .copy { min-height: 44px; }
+.comparison { font-variant-numeric: tabular-nums; }
+#replay { width: 44px; min-height: 44px; }
+:is(a[href], button:enabled):active {
+  background-color: color-mix(in srgb, currentColor 18%, white);
+}
+.method, .library small, .count, .eta { color: var(--muted); }
+.comparison h2 { padding: 20px var(--pad) 0; }
+.comparison :is(h2, .method) { -webkit-user-select: text; user-select: text; }
+.method { margin-top: 3px; padding: 0 var(--pad) 24px; font-size: 12px; }
+.chart { list-style: none; padding: 0; margin: 0 var(--pad) 16px; border-top: 1px solid #c8c5c1; }
+.chart li { font-size: 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 0; }
+.chart li + li { border-top: 1px solid #dedbd7; }
+.library small { display: inline-block; margin-left: 6px; font-size: 11px; }
+.library b { font-weight: 500; }
+.track { grid-row: 2; grid-column: 1 / -1; position: relative; height: var(--bar-height); background: var(--tint); }
+.print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.count { grid-column: 1 / -1; grid-row: 3; font-size: 12px; }
+.finished .count { color: var(--surface); }
+.finished .track::after {
+  content: "OK" / "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--bar-height);
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--surface);
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1;
+}
+.score { grid-column: 2; grid-row: 1; min-width: 7ch; text-align: right; white-space: nowrap; font-size: 16px; }
+/* The estimate sits at the finish line until the printed icons cover it. */
+.eta { position: absolute; inset: 0 6px 0 auto; align-content: center; font-size: 11px; }
+.chart :is([data-library="blo"], [data-library="blo/wasm"]) .score, .chart :is([data-library="blo"], [data-library="blo/wasm"]) b { font-weight: bold; }
+.chart-footer { display: flex; gap: 3px; border-top: 3px solid var(--surface); background: var(--surface); font-size: 13px; }
+.chart-footer > * { background: white; }
+.chart-footer > a { flex: 1; align-content: center; padding-inline: var(--pad); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); -webkit-user-select: none; user-select: none; }
+@media (min-width: 640px) {
+  .chart { --bar-height: 20px; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 6px; }
+  .chart li { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; }
+  .library { grid-column: 1; grid-row: 1 / 3; align-self: start; padding-inline-end: 10px; }
+  .library small { display: block; margin-left: 0; }
+  .track { grid-column: 2; grid-row: 1; }
+  .score { grid-column: 3; }
+  .count { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 480px) {
+  :root { --bar-height: 19px; }
+  body { padding: 16px 10px; }
+  .sheet { --pad: 15px; }
+  header { font-size: 12px; }
+  .usage dt { padding-inline: 8px; }
+  .usage code { padding-inline: 8px; }
+}
+
+</style>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="wall-background">
+    <canvas id="wall" aria-hidden="true"></canvas>
+  </div>
+  <div class="sheet">
+    <header>
+      <a class="brand" href="./">
+        <svg width="52" height="28" viewBox="76 0 52 28" role="img" aria-label="blo">
+          <g fill="none" stroke="currentColor" stroke-width="4">
+            <path d="M80 3v20m0-7c0-4.1 2.4-7 6.1-7 3.8 0 6.1 2.9 6.1 7s-2.3 7-6.1 7c-3.7 0-6.1-2.9-6.1-7Z"/>
+            <path d="M97 3h4.5v16.5c0 2.3 1.1 3.5 3.5 3.5h3.5"/>
+            <ellipse cx="119" cy="16" rx="6.1" ry="7"/>
+          </g>
+        </svg>
+      </a>
+      <a href="https://github.com/bpierre/blo/releases/tag/v2.1.2" target="_blank" rel="noopener">v2.1.2</a>
+      <a href="https://github.com/bpierre/blo" target="_blank" rel="noopener">GitHub</a>
+    </header>
+    <main>
+      <h1>Fast <span class="plus"><span class="sr">+</span><canvas width="8" height="8" aria-hidden="true"></canvas></span> Sharp<br>Ethereum Identicons</h1>
+      <dl class="usage">
+        <dt>Add</dt>
+        <dd>
+          <code id="install-command"><button id="manager" type="button" title="Switch to pnpm">npm</button> <span id="install-verb">install</span> blo</code>
+          <button class="copy" id="copy-install" type="button" aria-label="Copy install command" title="Copy install command">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <defs>
+                <path id="copy-glyph" d="M7 16H4V3h12v3M8 7h12v14H8z"/>
+                <path id="copied-glyph" d="m4 12 5 5L20 6"/>
+              </defs>
+              <use href="#copy-glyph"/>
+            </svg>
+          </button>
+        </dd>
+        <dt>Use</dt>
+        <dd class="example">
+          <code class="usage-example"><span>import { <b>blo</b> } from "blo"</span>
+<span class="usage-call"><span>img.src = <b>blo</b>("</span><span class="call-result"><span id="example-address"><span class="address-start">0xc4b21f2d455c2c4df616</span><span class="address-cut" aria-hidden="true"></span><span class="address-end">b0710e5e225241d3820e</span></span><span>")</span></span></span></code>
+          <button class="copy" type="button" aria-label="Copy usage example" title="Copy usage example">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#copy-glyph"/></svg>
+          </button>
+        </dd>
+      </dl>
+      <section class="comparison" aria-labelledby="comparison">
+        <h2 id="comparison">How fast is blo?</h2>
+        <p class="method">Time to render one million icons, <a href="https://github.com/bpierre/blo/blob/main/benchmark/browser/chrome-results.json" target="_blank" rel="noopener">measured in Chrome</a>.</p>
+        <ol id="rows" class="chart" aria-label="Estimated finish times for one million image data URIs">
+          <li data-library="blo/wasm" data-duration="0.6767833708411451"><div class="library"><b>blo/wasm</b><small>SVG</small></div><div class="track" aria-hidden="true"><span class="eta">0.68s</span><canvas class="print" height="8"></canvas></div><div class="score">0.00s</div><div class="count">0 icons</div></li>
+          <li data-library="blo" data-duration="3.0326748519757203"><div class="library"><b>blo</b><small>SVG</small></div><div class="track" aria-hidden="true"><span class="eta">3.03s</span><canvas class="print" height="8"></canvas></div><div class="score">0.00s</div><div class="count">0 icons</div></li>
+          <li data-library="blockies-react-svg" data-duration="16.280097196365645"><div class="library"><b>blockies-react-svg</b><small>SVG</small></div><div class="track" aria-hidden="true"><span class="eta">16.28s</span><canvas class="print" height="8"></canvas></div><div class="score">0.00s</div><div class="count">0 icons</div></li>
+          <li data-library="ethereum-blockies-base64" data-duration="435.79999992251396"><div class="library"><b>ethereum-blockies-base64</b><small>PNG</small></div><div class="track" aria-hidden="true"><span class="eta">7m 16s</span><canvas class="print" height="8"></canvas></div><div class="score">0.00s</div><div class="count">0 icons</div></li>
+          <li data-library="react-blockies" data-duration="835.6999999582769"><div class="library"><b>react-blockies</b><small>Canvas → PNG</small></div><div class="track" aria-hidden="true"><span class="eta">13m 56s</span><canvas class="print" height="8"></canvas></div><div class="score">0.00s</div><div class="count">0 icons</div></li>
+        </ol>
+        <footer class="chart-footer">
+          <a href="https://github.com/bpierre/blo/tree/main/benchmark/browser#readme" target="_blank" rel="noopener">See the benchmark</a>
+          <button id="replay" type="button" aria-label="Replay comparison" title="Replay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 4v6h6M3.3 10a9 9 0 1 1 .5 6"/>
+            </svg>
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
