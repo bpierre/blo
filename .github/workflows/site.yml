@@ -1,7 +1,7 @@
 name: Site
 
-# Builds the site and attaches it to a GitHub release, where the server picks it up.
-# Site-only changes are attached to the latest release, so they need no new package version.
+# Builds the site and commits it to the orphan `site-dist` branch, which the server
+# pins. The branch holds only built files, one commit per site update.
 on:
   release:
     types: [published]
@@ -40,24 +40,24 @@ jobs:
       - run: pnpm site:build
       # After the build, which generates the embedded Wasm module the check imports.
       - run: pnpm check:site
-      - name: Find the release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit to site-dist
         run: |
-          if [ "$GITHUB_EVENT_NAME" = release ]; then
-            tag="$GITHUB_REF_NAME"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          out="$RUNNER_TEMP/site-dist"
+          if git ls-remote --exit-code --heads origin site-dist > /dev/null; then
+            git fetch --depth=1 origin site-dist:site-dist
+            git worktree add "$out" site-dist
           else
-            tag="$(gh release view --json tagName --jq .tagName)"
+            git worktree add --orphan -b site-dist "$out"
           fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-      # Each build gets its own asset name, so an archive never changes once published.
-      - name: Package
-        id: package
-        run: |
-          name="blo-site-${{ steps.release.outputs.tag }}-${GITHUB_SHA::7}.tar.gz"
-          tar -C site/dist -czf "$name" .
-          echo "file=$name" >> "$GITHUB_OUTPUT"
-      - run: gh release upload "${{ steps.release.outputs.tag }}" "${{ steps.package.outputs.file }}"
-        env:
-          GH_TOKEN: ${{ github.token }}
+          find "$out" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R site/dist/. "$out/"
+          cd "$out"
+          git add .
+          if git diff --cached --quiet; then
+            echo "The built site is unchanged."
+            exit 0
+          fi
+          git commit -m "Build the site from ${GITHUB_SHA::7}"
+          git push origin site-dist
