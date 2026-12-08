@@ -38,9 +38,12 @@
     "build": "pnpm run build:wasm && vite build",
     "build:wasm": "node --import tsx experimental/wasm/build.ts",
     "test:wasm": "pnpm run build && node --import tsx experimental/wasm/test.ts && node --import tsx experimental/wasm/package-test.ts",
+    "site:dev": "pnpm run build && bun site/serve.ts",
+    "site:build": "pnpm run build && bun site/build.ts",
     "bench:wasm": "pnpm run build && node --import tsx experimental/wasm/bench.ts",
     "bench:browser": "pnpm run build && node --import tsx benchmark/browser/build.ts && node --import tsx benchmark/browser/server.ts",
     "check:tooling": "tsc --project tsconfig.tooling.json",
+    "check:site": "bunx -p typescript@7 tsc --project site/tsconfig.json",
     "test:benchmark": "node --import tsx benchmark/browser/runner-test.ts",
     "test:baseline": "node --import tsx experimental/baseline/build.ts && node --import tsx experimental/baseline/test.ts"
   },

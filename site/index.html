@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f0f0">
+  <title>blo: Fast + Sharp Ethereum Identicons</title>
+  <meta name="description" content="blo is a small and fast library to generate Ethereum identicons.">
+  <meta property="og:title" content="blo: Fast + Sharp Ethereum Identicons">
+  <meta property="og:description" content="blo is a small and fast library to generate Ethereum identicons.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style><!-- style --></style>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="wall-background">
+    <canvas id="wall" aria-hidden="true"></canvas>
+  </div>
+  <div class="sheet">
+    <header>
+      <a class="brand" href="./">
+        <svg width="52" height="28" viewBox="76 0 52 28" role="img" aria-label="blo">
+          <g fill="none" stroke="currentColor" stroke-width="4">
+            <path d="M80 3v20m0-7c0-4.1 2.4-7 6.1-7 3.8 0 6.1 2.9 6.1 7s-2.3 7-6.1 7c-3.7 0-6.1-2.9-6.1-7Z"/>
+            <path d="M97 3h4.5v16.5c0 2.3 1.1 3.5 3.5 3.5h3.5"/>
+            <ellipse cx="119" cy="16" rx="6.1" ry="7"/>
+          </g>
+        </svg>
+      </a>
+      <a href="https://github.com/bpierre/blo/releases/tag/v{{version}}" target="_blank" rel="noopener">v{{version}}</a>
+      <a href="https://github.com/bpierre/blo" target="_blank" rel="noopener">GitHub</a>
+    </header>
+    <main>
+      <h1>Fast <span class="plus"><span class="sr">+</span><canvas width="8" height="8" aria-hidden="true"></canvas></span> Sharp<br>Ethereum Identicons</h1>
+      <dl class="usage">
+        <dt>Add</dt>
+        <dd>
+          <code id="install-command"><button id="manager" type="button" title="Switch to pnpm">npm</button> <span id="install-verb">install</span> blo</code>
+          <button class="copy" id="copy-install" type="button" aria-label="Copy install command" title="Copy install command">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <defs>
+                <path id="copy-glyph" d="M7 16H4V3h12v3M8 7h12v14H8z"/>
+                <path id="copied-glyph" d="m4 12 5 5L20 6"/>
+              </defs>
+              <use href="#copy-glyph"/>
+            </svg>
+          </button>
+        </dd>
+        <dt>Use</dt>
+        <dd class="example">
+          <code class="usage-example"><span>import { <b>blo</b> } from "blo"</span>
+<span class="usage-call"><span>img.src = <b>blo</b>("</span><span class="call-result"><span id="example-address"><span class="address-start">0xc4b21f2d455c2c4df616</span><span class="address-cut" aria-hidden="true"></span><span class="address-end">b0710e5e225241d3820e</span></span><span>")</span></span></span></code>
+          <button class="copy" type="button" aria-label="Copy usage example" title="Copy usage example">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#copy-glyph"/></svg>
+          </button>
+        </dd>
+      </dl>
+      <section class="comparison" aria-labelledby="comparison">
+        <h2 id="comparison">How fast is blo?</h2>
+        <p class="method">Time to render one million icons, <a href="https://github.com/bpierre/blo/blob/main/benchmark/browser/chrome-results.json" target="_blank" rel="noopener">measured in Chrome</a>.</p>
+        <ol id="rows" class="chart" aria-label="Estimated finish times for one million image data URIs">
+          <!-- rows -->
+        </ol>
+        <footer class="chart-footer">
+          <a href="https://github.com/bpierre/blo/tree/main/benchmark/browser#readme" target="_blank" rel="noopener">See the benchmark</a>
+          <button id="replay" type="button" aria-label="Replay comparison" title="Replay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 4v6h6M3.3 10a9 9 0 1 1 .5 6"/>
+            </svg>
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
