@@ -379,15 +379,7 @@ document.addEventListener("visibilitychange", updatePlayback);
 const plusShape = ["0000", "0001", "0001", "0111", "0111", "0001", "0001", "0000"];
 const plusSpotChance = 0.35;
 const plusContext = context2d(find(".plus canvas", HTMLCanvasElement));
-const titleColor = parseRgb(
-  getComputedStyle(find("h1", HTMLHeadingElement)).backgroundColor,
-);
 let plusFrame = 0;
-
-function parseRgb(color: string): Rgb {
-  const [r = 0, g = 0, b = 0] = (color.match(/\d+/g) ?? []).map(Number);
-  return [r, g, b];
-}
 
 function hslToRgb(h: number, s: number, l: number): Rgb {
   const a = s * Math.min(l, 1 - l);
@@ -419,7 +411,8 @@ function randomColor() {
   );
 }
 
-// Keep the plus readable on the square and the square visible on the title.
+// Keep the plus readable on the square, and the square dark enough to stand out
+// on the light title.
 function randomPlusPalette(): [Rgb, Rgb, Rgb] {
   for (;;) {
     const background = randomColor();
@@ -427,30 +420,23 @@ function randomPlusPalette(): [Rgb, Rgb, Rgb] {
     const spots = randomColor();
     if (
       contrast(cross, background) >= 3 && contrast(spots, cross) >= 1.5
-      && contrast(spots, background) >= 1.5
-      && contrast(background, titleColor) >= 1.5
+      && contrast(spots, background) >= 1.5 && luminance(background) <= 0.5
     ) {
       return [background, cross, spots];
     }
   }
 }
 
-function paintPattern(pattern: string[], palette: [Rgb, Rgb, Rgb]) {
-  for (const [y, row] of pattern.entries()) {
+function paintPlus() {
+  const palette = randomPlusPalette();
+  for (const [y, row] of plusShape.entries()) {
     for (const [x, cell] of [...row].entries()) {
-      plusContext.fillStyle = `rgb(${palette[Number(cell)].join(" ")})`;
+      const color = cell === "1" ? 1 : Math.random() < plusSpotChance ? 2 : 0;
+      plusContext.fillStyle = `rgb(${palette[color].join(" ")})`;
       plusContext.fillRect(x, y, 1, 1);
       plusContext.fillRect(7 - x, y, 1, 1);
     }
   }
-}
-
-function paintPlus() {
-  const pattern = plusShape.map((row) =>
-    [...row].map((cell) => cell === "1" ? 1 : Math.random() < plusSpotChance ? 2 : 0)
-      .join("")
-  );
-  paintPattern(pattern, randomPlusPalette());
 }
 
 const plusFps = 24;
