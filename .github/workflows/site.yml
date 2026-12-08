@@ -1,12 +1,24 @@
 name: Site
 
+# Builds the site and attaches it to a GitHub release, where the server picks it up.
+# Site-only changes are attached to the latest release, so they need no new package version.
 on:
   release:
     types: [published]
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - benchmark/browser/chrome-results.json
+      - .github/workflows/site.yml
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,19 +40,24 @@ jobs:
       - run: pnpm site:build
       # After the build, which generates the embedded Wasm module the check imports.
       - run: pnpm check:site
+      - name: Find the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = release ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="$(gh release view --json tagName --jq .tagName)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      # Each build gets its own asset name, so an archive never changes once published.
       - name: Package
         id: package
         run: |
-          name="blo-site-${GITHUB_REF_NAME//\//-}.tar.gz"
+          name="blo-site-${{ steps.release.outputs.tag }}-${GITHUB_SHA::7}.tar.gz"
           tar -C site/dist -czf "$name" .
           echo "file=$name" >> "$GITHUB_OUTPUT"
-      # Releases get the archive as an asset; manual runs keep it as a workflow artifact.
-      - if: github.event_name == 'release'
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.package.outputs.file }}" --clobber
+      - run: gh release upload "${{ steps.release.outputs.tag }}" "${{ steps.package.outputs.file }}"
         env:
           GH_TOKEN: ${{ github.token }}
-      - if: github.event_name != 'release'
-        uses: actions/upload-artifact@v4
-        with:
-          name: blo-site
-          path: ${{ steps.package.outputs.file }}
