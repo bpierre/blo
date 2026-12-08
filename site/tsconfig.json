@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.tooling.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
+  },
+  "include": ["addresses.ts", "app.ts", "page.ts", "shared.ts"]
+}

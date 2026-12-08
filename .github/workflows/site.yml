@@ -1,0 +1,45 @@
+name: Site
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:site
+      - run: pnpm site:build
+      - name: Package
+        id: package
+        run: |
+          name="blo-site-${GITHUB_REF_NAME//\//-}.tar.gz"
+          tar -C site/dist -czf "$name" .
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+      # Releases get the archive as an asset; manual runs keep it as a workflow artifact.
+      - if: github.event_name == 'release'
+        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.package.outputs.file }}" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: blo-site
+          path: ${{ steps.package.outputs.file }}
