@@ -28,7 +28,8 @@ header > a:not(.brand) { align-content: center; min-height: 52px; padding: 12px 
 .brand { flex: 1; display: flex; align-items: center; padding-inline: var(--pad); }
 .brand svg { display: block; }
 h1,h2,p { margin: 0; }
-h1 { padding: 20px var(--pad); background: var(--tint); font-size: clamp(24px, 4.5vw, 32px); line-height: 1.15; letter-spacing: -.055em; text-wrap: balance; }
+h1 { padding: 20px var(--pad) 0; background: var(--tint); font-size: clamp(24px, 4.5vw, 32px); line-height: 1.15; letter-spacing: -.055em; text-wrap: balance; }
+.users { padding: 10px var(--pad) 20px; background: var(--tint); color: var(--muted); font-size: 13px; }
 .plus { position: relative; display: inline-block; width: round(.77em, 8px); height: round(.77em, 8px); vertical-align: -.025em; }
 .plus canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 h2 { font-size: 19px; line-height: 1.3; text-wrap: balance; }
@@ -80,8 +81,8 @@ h2 { font-size: 19px; line-height: 1.3; text-wrap: balance; }
   background-color: color-mix(in srgb, currentColor 18%, white);
 }
 .method, .library small, .count, .eta { color: var(--muted); }
-.comparison h2 { padding: 20px var(--pad) 0; }
-.comparison :is(h2, .method) { -webkit-user-select: text; user-select: text; }
+section h2 { padding: 20px var(--pad) 0; }
+section :is(h2, .method) { -webkit-user-select: text; user-select: text; }
 .method { margin-top: 3px; padding: 0 var(--pad) 24px; font-size: 12px; }
 .chart { list-style: none; padding: 0; margin: 0 var(--pad) 16px; border-top: 1px solid #c8c5c1; }
 .chart li { font-size: 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 0; }
