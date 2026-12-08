@@ -12,7 +12,7 @@
     "web3",
     "dapps"
   ],
-  "homepage": "https://github.com/bpierre/blo",
+  "homepage": "https://blo.bpier.re",
   "bugs": "https://github.com/bpierre/blo/issues",
   "repository": "github:bpierre/blo",
   "module": "./dist/esm/index.js",
