@@ -1,12 +1,24 @@
 name: Site
 
+# Builds the site and commits it to the orphan `site-dist` branch, which the server
+# pins. The branch holds only built files, one commit per site update.
 on:
   release:
     types: [published]
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - benchmark/browser/chrome-results.json
+      - .github/workflows/site.yml
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -28,19 +40,24 @@ jobs:
       - run: pnpm site:build
       # After the build, which generates the embedded Wasm module the check imports.
       - run: pnpm check:site
-      - name: Package
-        id: package
+      - name: Commit to site-dist
         run: |
-          name="blo-site-${GITHUB_REF_NAME//\//-}.tar.gz"
-          tar -C site/dist -czf "$name" .
-          echo "file=$name" >> "$GITHUB_OUTPUT"
-      # Releases get the archive as an asset; manual runs keep it as a workflow artifact.
-      - if: github.event_name == 'release'
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.package.outputs.file }}" --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - if: github.event_name != 'release'
-        uses: actions/upload-artifact@v4
-        with:
-          name: blo-site
-          path: ${{ steps.package.outputs.file }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          out="$RUNNER_TEMP/site-dist"
+          if git ls-remote --exit-code --heads origin site-dist > /dev/null; then
+            git fetch --depth=1 origin site-dist:site-dist
+            git worktree add "$out" site-dist
+          else
+            git worktree add --orphan -b site-dist "$out"
+          fi
+          find "$out" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R site/dist/. "$out/"
+          cd "$out"
+          git add .
+          if git diff --cached --quiet; then
+            echo "The built site is unchanged."
+            exit 0
+          fi
+          git commit -m "Build the site from ${GITHUB_SHA::7}"
+          git push origin site-dist
