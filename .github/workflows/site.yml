@@ -25,8 +25,9 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check:site
       - run: pnpm site:build
+      # After the build, which generates the embedded Wasm module the check imports.
+      - run: pnpm check:site
       - name: Package
         id: package
         run: |
