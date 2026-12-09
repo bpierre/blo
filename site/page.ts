@@ -9,7 +9,7 @@ const formats: Record<string, string> = {
   "blo": "SVG",
   "blockies-react-svg": "SVG",
   "ethereum-blockies-base64": "PNG",
-  "react-blockies": "Canvas → PNG",
+  "react-blockies": "Canvas",
 };
 
 function escapeHtml(text: string) {
@@ -28,11 +28,9 @@ function renderRows() {
         escapeHtml(name)
       }</b><small>${
         escapeHtml(formats[name])
-      }</small></div><div class="track" aria-hidden="true"><span class="eta">${
+      }</small></div><div class="track" aria-hidden="true"><canvas class="print"></canvas></div><div class="score">${
         finishTime(duration)
-      }</span><canvas class="print" height="8"></canvas></div><div class="score">${
-        finishTime(0)
-      }</div><div class="count">0 icons</div></li>`;
+      }</div><div class="count">0 icons in ${finishTime(0)}</div></li>`;
     })
     .join("\n          ");
 }

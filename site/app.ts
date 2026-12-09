@@ -113,11 +113,9 @@ function drawTile(address: Address, tileIndex: number) {
   }
 }
 
-// Wall tiles at three times the tiles printed on the chart bars.
-const wallScale = 3;
+const tileSize = 60;
 
 function layoutWall() {
-  const tileSize = rows[0].track.getBoundingClientRect().height * wallScale;
   const nextColumns = Math.ceil(innerWidth / tileSize);
   const lines = Math.ceil(innerHeight / tileSize);
   if (
@@ -196,7 +194,6 @@ function updatePlayback() {
 
 const countFormat = new Intl.NumberFormat("en-US");
 const markerFps = 60;
-const printStepPx = 3; // Physical pixels between impressions on every bar.
 
 interface Row {
   element: HTMLLIElement;
@@ -204,7 +201,6 @@ interface Row {
   duration: number;
   count: HTMLDivElement;
   lastCount: number;
-  score: HTMLDivElement;
   print: CanvasRenderingContext2D;
   lastX: number;
   lastSample: number;
@@ -221,7 +217,6 @@ const rows = [...chart.children].map((row): Row => {
     duration,
     count: find(".count", HTMLDivElement, row),
     lastCount: 0,
-    score: find(".score", HTMLDivElement, row),
     print: context2d(find(".print", HTMLCanvasElement, row)),
     lastX: 0,
     lastSample: -1,
@@ -229,59 +224,44 @@ const rows = [...chart.children].map((row): Row => {
 });
 const lastFinish = Math.max(...rows.map(({ duration }) => duration));
 
-const tileCanvas = document.createElement("canvas");
-tileCanvas.width = tileCanvas.height = 8;
-const tileContext = context2d(tileCanvas, { alpha: false });
+// Each bar is a canvas of identicon pixels, scaled up by the browser.
+// Steps of half an identicon pixel.
+const printScale = 2;
+// Identicon pixels across every bar, set by the stylesheet for each layout.
+let printColumns = 0;
 
-function resizePrint(row: Row, bounds: { width: number; height: number }) {
-  const { canvas } = row.print;
-  const width = Math.round(bounds.width * devicePixelRatio);
-  const height = Math.round(bounds.height * devicePixelRatio);
-  if (!width || !height || (canvas.width === width && canvas.height === height)) {
-    return;
+function updatePrintColumns() {
+  const columns = Number(getComputedStyle(chart).getPropertyValue("--columns"));
+  if (columns === printColumns) return;
+  printColumns = columns;
+  for (const row of rows) {
+    row.print.canvas.width = columns * printScale;
+    row.print.canvas.height = 8 * printScale;
+    const sample = row.lastSample;
+    row.lastX = 0;
+    row.lastSample = -1;
+    if (sample >= 0) printProgress(row, row.lastCount / iconGoal, sample);
   }
-  canvas.width = width;
-  canvas.height = height;
-  row.print.imageSmoothingEnabled = false;
-  const sample = row.lastSample;
-  row.lastX = 0;
-  row.lastSample = -1;
-  if (sample >= 0) printProgress(row, row.lastCount / iconGoal, sample);
-}
-
-for (const row of rows) {
-  resizePrint(row, row.track.getBoundingClientRect());
-  const observer = new ResizeObserver(([entry]) =>
-    resizePrint(row, entry.contentRect)
-  );
-  const box = "devicePixelContentBoxSize" in ResizeObserverEntry.prototype
-    ? "device-pixel-content-box"
-    : "content-box";
-  observer.observe(row.track, { box });
 }
 
 function stamp(row: Row, sample: number, x: number) {
   const [address] = addressSequence(sample + 1)(1);
-  paintBlockie(tileContext, address, 0, 0);
-  const size = row.print.canvas.height;
-  row.print.drawImage(tileCanvas, x, 0, size, size);
+  row.print.setTransform(printScale, 0, 0, printScale, x, 0);
+  paintBlockie(row.print, address, 0, 0);
 }
 
 function printProgress(row: Row, progress: number, sample: number) {
-  const { width, height } = row.print.canvas;
-  const travel = width - height;
-  const x = progress === 1
-    ? travel
-    : Math.floor(progress * travel / printStepPx) * printStepPx;
+  const x = Math.floor(progress * (printColumns - 8) * printScale);
   if (x === row.lastX && sample === row.lastSample) return;
   // Fix the printed pattern by position, even when a frame spans several steps.
-  for (let offset = row.lastX; offset < x; offset += printStepPx) {
-    stamp(row, offset / printStepPx, offset);
-  }
+  for (let offset = row.lastX; offset < x; offset++) stamp(row, offset, offset);
   stamp(row, sample, x);
   row.lastX = x;
   row.lastSample = sample;
 }
+
+updatePrintColumns();
+new ResizeObserver(updatePrintColumns).observe(chart);
 
 function showProgress(seconds: number) {
   // Sample the projected work on a 60 Hz clock, even on higher-refresh displays.
@@ -289,14 +269,14 @@ function showProgress(seconds: number) {
   for (const row of rows) {
     const progress = Math.min(1, seconds / row.duration);
     const generated = Math.floor(progress * iconGoal);
+    const count = countFormat.format(generated)
+      + (generated === 1 ? " icon in " : " icons in ")
+      + finishTime(Math.min(seconds, row.duration));
+    if (row.count.textContent !== count) row.count.textContent = count;
     if (generated !== row.lastCount) {
-      row.count.textContent = countFormat.format(generated)
-        + (generated === 1 ? " icon" : " icons");
       row.element.classList.toggle("finished", generated === iconGoal);
       row.lastCount = generated;
     }
-    const time = finishTime(Math.min(seconds, row.duration));
-    if (row.score.textContent !== time) row.score.textContent = time;
     const markerProgress = progress === 1 ? 1 : markerSeconds / row.duration;
     const sample = Math.floor(markerProgress * iconGoal);
     printProgress(row, progress, sample);
@@ -329,6 +309,7 @@ function advanceReplay() {
 function replay() {
   cancelAnimationFrame(replayFrame);
   for (const row of rows) {
+    row.print.resetTransform();
     row.print.clearRect(0, 0, row.print.canvas.width, row.print.canvas.height);
     row.lastX = 0;
     row.lastSample = -1;
