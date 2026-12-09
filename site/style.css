@@ -5,6 +5,8 @@
   font-display: swap;
 }
 :root {
+  /* Opt out of in-app browsers darkening the page automatically. */
+  color-scheme: only light;
   --bar-height: 24px;
   --focus: #2563eb;
   --surface: #141215;
