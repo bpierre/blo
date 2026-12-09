@@ -1,7 +1,7 @@
 import type { Address } from "blo";
 import { bloImage } from "blo/wasm";
 import { addressSequence } from "./addresses.ts";
-import { finishTime, iconGoal, printColumns, printScale } from "./shared.ts";
+import { finishTime, iconGoal } from "./shared.ts";
 
 type Rgb = [number, number, number];
 
@@ -225,6 +225,25 @@ const rows = [...chart.children].map((row): Row => {
 const lastFinish = Math.max(...rows.map(({ duration }) => duration));
 
 // Each bar is a canvas of identicon pixels, scaled up by the browser.
+// Steps of half an identicon pixel.
+const printScale = 2;
+// Identicon pixels across every bar, set by the stylesheet for each layout.
+let printColumns = 0;
+
+function updatePrintColumns() {
+  const columns = Number(getComputedStyle(chart).getPropertyValue("--columns"));
+  if (columns === printColumns) return;
+  printColumns = columns;
+  for (const row of rows) {
+    row.print.canvas.width = columns * printScale;
+    row.print.canvas.height = 8 * printScale;
+    const sample = row.lastSample;
+    row.lastX = 0;
+    row.lastSample = -1;
+    if (sample >= 0) printProgress(row, row.lastCount / iconGoal, sample);
+  }
+}
+
 function stamp(row: Row, sample: number, x: number) {
   const [address] = addressSequence(sample + 1)(1);
   row.print.setTransform(printScale, 0, 0, printScale, x, 0);
@@ -240,6 +259,9 @@ function printProgress(row: Row, progress: number, sample: number) {
   row.lastX = x;
   row.lastSample = sample;
 }
+
+updatePrintColumns();
+new ResizeObserver(updatePrintColumns).observe(chart);
 
 function showProgress(seconds: number) {
   // Sample the projected work on a 60 Hz clock, even on higher-refresh displays.

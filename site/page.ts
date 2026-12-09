@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import report from "../benchmark/browser/chrome-results.json";
 import { version } from "../package.json";
-import { finishTime, iconGoal, printColumns, printScale } from "./shared.ts";
+import { finishTime, iconGoal } from "./shared.ts";
 
 // Libraries shown in the chart, with the image format each one produces.
 const formats: Record<string, string> = {
@@ -28,9 +28,7 @@ function renderRows() {
         escapeHtml(name)
       }</b><small>${
         escapeHtml(formats[name])
-      }</small></div><div class="track" style="--columns: ${printColumns}" aria-hidden="true"><canvas class="print" width="${
-        printColumns * printScale
-      }" height="${8 * printScale}"></canvas></div><div class="score">${
+      }</small></div><div class="track" aria-hidden="true"><canvas class="print"></canvas></div><div class="score">${
         finishTime(duration)
       }</div><div class="count">0 icons in ${finishTime(0)}</div></li>`;
     })
