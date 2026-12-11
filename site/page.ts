@@ -19,9 +19,11 @@ function escapeHtml(text: string) {
 function renderRows() {
   return report.results
     .filter(({ name }) => name in formats)
-    // blo leads, with its WebAssembly build next, then the rest by speed.
+    // blo leads with its WebAssembly build, then its JS build, then the rest by speed.
     .sort((a, b) =>
-      Number(b.name === "blo") - Number(a.name === "blo") || b.ops - a.ops
+      Number(b.name === "blo/wasm") - Number(a.name === "blo/wasm")
+      || Number(b.name === "blo") - Number(a.name === "blo")
+      || b.ops - a.ops
     )
     .map(({ name, ops }) => {
       const duration = iconGoal / ops;
