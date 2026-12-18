@@ -1,7 +1,4 @@
 {
-  "extends": "../tsconfig.json",
-  "compilerOptions": {
-    "rootDir": "."
-  },
-  "include": ["."]
+  "extends": "../tsconfig.tooling.json",
+  "include": ["*.ts", "browser/*.ts"]
 }
