@@ -1,7 +1,6 @@
 <div align="center">
 <img width="860" alt="blo" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa">
-  <br><strong>blo</strong> is a tiny, <a href="#library-comparison">extremely fast</a> Ethereum identicon generator.
-  <br><a href="https://blo.bpier.re">blo.bpier.re</a>
+  <br><strong><a href="https://blo.bpier.re">blo</a></strong> is a tiny, extremely fast Ethereum identicon generator.
   <br><br>
 </div>
 
