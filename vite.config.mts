@@ -7,7 +7,7 @@ function modulePath(format: string, path: string) {
 
 export default defineConfig({
   build: {
-    target: ["es2021", "esnext"],
+    target: "es2021",
     outDir: "dist",
     lib: {
       entry: { index: "src/index.ts", wasm: "src/wasm.ts" },
@@ -15,7 +15,7 @@ export default defineConfig({
       fileName: (format, name) => modulePath(format, `${name}.js`),
     },
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: { preserveModules: true },
     },
     minify: false,
