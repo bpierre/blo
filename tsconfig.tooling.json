@@ -15,15 +15,6 @@
       ],
       "blo/wasm": [
         "./src/wasm.ts"
-      ],
-      "/libraries.js": [
-        "./benchmark/browser/libraries.ts"
-      ],
-      "/wasm/fixtures.js": [
-        "./experimental/wasm/fixtures.ts"
-      ],
-      "/wasm/measure.js": [
-        "./experimental/wasm/measure.ts"
       ]
     }
   },

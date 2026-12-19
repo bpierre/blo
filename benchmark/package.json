@@ -5,9 +5,6 @@
   "scripts": {
     "bench": "bun libraries-test.ts && bun index.ts"
   },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
-  },
   "dependencies": {
     "@download/blockies": "^1.0.3",
     "blo": "link:..",

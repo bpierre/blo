@@ -1,3 +1,2 @@
 allowBuilds:
   canvas: true
-  esbuild: true
