@@ -114,7 +114,7 @@ It’s short for [blockies](https://github.com/ethereum/blockies).
 
 ## Acknowledgements
 
-- blo is a modernized version of [ethereum-blockies-base64](https://github.com/MyCryptoHQ/ethereum-blockies-base64), which I think was based on [ethereum/blockies](https://github.com/ethereum/blockies).
+- blo builds on [ethereum-blockies-base64](https://github.com/MyCryptoHQ/ethereum-blockies-base64).
 - This README style was heavily inspired by [colord](https://github.com/omgovich/colord).
 - The visual was made in collaboration with [@dizzypaty](https://twitter.com/dizzypaty) 💖.
 
