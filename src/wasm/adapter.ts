@@ -25,7 +25,12 @@ export function createAdapter(instance: WebAssembly.Instance): BloWasm {
   const imageBytes = new Uint8Array(memory, wasm.image_ptr(), 50);
   const colors = new DataView(memory, wasm.image_ptr() + 32, 18);
   const svgBytes = new Uint8Array(memory, wasm.svg_ptr(), 1536);
-  const uriBytes = new Uint8Array(memory, wasm.uri_ptr(), 2073);
+  const prefix = "data:image/svg+xml;base64,";
+  const uriBytes = new Uint8Array(
+    memory,
+    wasm.uri_ptr(),
+    prefix.length + 4 * Math.ceil(svgBytes.length / 3),
+  );
   const decoder = new TextDecoder();
   const encode = (Uint8Array.prototype as Uint8Array & {
     toBase64?: () => string;
@@ -62,6 +67,7 @@ export function createAdapter(instance: WebAssembly.Instance): BloWasm {
   function render(address: Address, size: number, mode: number) {
     const length = prepare(address);
     if (size !== previousSize || sizeLength === 0) {
+      if (typeof size !== "number") throw new TypeError("Expected a numeric size");
       const text = String(size);
       if (text.length > sizeBytes.length) {
         throw new RangeError("Size representation is too long");
@@ -80,7 +86,7 @@ export function createAdapter(instance: WebAssembly.Instance): BloWasm {
       const bytes = svgViews[length]
         ?? (svgViews[length] = svgBytes.subarray(0, length));
       // Encode straight into a JS string with the engine's native codec.
-      return "data:image/svg+xml;base64," + encode.call(bytes);
+      return prefix + encode.call(bytes);
     }
     : function blo(address, size = 64) {
       const length = render(address, size, 2);

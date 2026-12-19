@@ -70,7 +70,10 @@ function AddressIcon({ address }: { address: `0x${string}` }) {
 
 Get a data URI string representing the identicon as an SVG image.
 
-The `size` paramater shouldn’t usually be needed, as the image will stay sharp no matter what the size of the `img` element is.
+The optional `size` sets the SVG width and height in pixels. Omit it or pass
+`undefined` to use the default of 64. Both `blo()` and `bloSvg()` expect a number
+and throw a `TypeError` for values such as `"24"` or `null`.
+You can also resize the `img` element directly.
 
 Example:
 

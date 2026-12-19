@@ -38,7 +38,7 @@
     "build": "pnpm run build:wasm && vite build",
     "build:wasm": "node --import tsx experimental/wasm/build.ts",
     "test": "pnpm run test:wasm && pnpm run test:benchmark && pnpm run check:site && pnpm run test:site",
-    "test:wasm": "pnpm run build && node --import tsx experimental/wasm/test.ts && node --import tsx experimental/wasm/package-test.ts",
+    "test:wasm": "cargo test --offline --manifest-path experimental/wasm/Cargo.toml && pnpm run build && node --import tsx experimental/wasm/test.ts && node --import tsx experimental/wasm/package-test.ts",
     "site:dev": "pnpm run build && bun site/serve.ts",
     "site:build": "pnpm run build && bun site/build.ts",
     "bench:wasm": "pnpm run build && node --import tsx experimental/wasm/bench.ts",

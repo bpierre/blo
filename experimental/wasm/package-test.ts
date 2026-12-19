@@ -114,6 +114,23 @@ async function main() {
     }
     assert.equal(modules, 1, "Repeated init and calls reuse the compiled module");
     assert.equal(instances, 1, "Repeated init and calls reuse the instance");
+    // JS callers can pass arbitrary values despite the TypeScript signature.
+    const invalidSizes = [
+      `24" data-test="extra`,
+      "24",
+      null,
+      { toString: () => assert.fail("Size must not be coerced") },
+    ];
+    for (const api of [reference, wasm]) {
+      for (const render of [api.bloSvg, api.blo]) {
+        const before = render(address, 24);
+        for (const size of invalidSizes) {
+          // @ts-expect-error Deliberately test the runtime boundary.
+          assert.throws(() => render(address, size), TypeError);
+        }
+        assert.equal(render(address, 24), before, "Usable after rejected size");
+      }
+    }
     assert.equal(
       nativeCalls > 0,
       encoding === "native",
