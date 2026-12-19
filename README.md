@@ -1,17 +1,18 @@
-<div align="center">
-<img width="860" alt="blo" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa">
-  <br><strong><a href="https://blo.bpier.re">blo</a></strong> is a tiny, extremely fast Ethereum identicon generator.
-  <br><br>
-</div>
+# [blo](https://blo.bpier.re)
 
-<p align=center><a href="https://www.npmjs.com/package/blo"><img src="https://img.shields.io/npm/v/blo?colorB=007ec6" alt="npm version"></a> <a href="https://bundlejs.com/?q=blo"><img src="https://deno.bundlejs.com/badge?q=blo" alt="Bundle size"></a> <a href="https://github.com/bpierre/blo/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/blo?colorB=007ec6" alt="License: MIT"></a></p>
+<img align="right" width="36%" alt="Three Ethereum identicons" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa">
 
-- **[730 bytes](#library-comparison)** gzipped, with zero dependencies.
-- **[Fastest](#library-comparison)** of six JavaScript libraries tested.
-- Returns an SVG data URI ready for `img.src`.
-- Works in browsers, Bun and Node.js (no DOM required).
+A tiny, extremely fast Ethereum identicon generator.
 
-Used by [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e499e13b7244459e4286a75305c9fc833266a/packages/design-system-react/src/components/temp-components/Blockies/Blockies.tsx#L13), [Safe](https://github.com/safe-global/safe-wallet-monorepo/blob/00626fe252b3c9fb28c7e0b409abee39a179e1c6/packages/views/src/components/common/Identicon/index.tsx#L19) and [Aave](https://github.com/aave/interface/blob/605f189cf9067139429f2902352e97b712690882/src/components/UserDisplay.tsx#L36).
+- **Small.** [730 bytes](#library-comparison) gzipped, zero dependencies.
+- **Fast.** [Ranked first](#library-comparison) among six JavaScript libraries.
+- **Portable.** Browsers, Bun and Node.js. No DOM required.
+- **Used by** [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e499e13b7244459e4286a75305c9fc833266a/packages/design-system-react/src/components/temp-components/Blockies/Blockies.tsx#L13), [Safe](https://github.com/safe-global/safe-wallet-monorepo/blob/00626fe252b3c9fb28c7e0b409abee39a179e1c6/packages/views/src/components/common/Identicon/index.tsx#L19), [Aave](https://github.com/aave/interface/blob/605f189cf9067139429f2902352e97b712690882/src/components/UserDisplay.tsx#L36) and [many more](https://github.com/bpierre/blo/network/dependents).
+
+```ts
+import { blo } from "blo";
+img.src = blo(address);
+```
 
 ## Getting Started
 
@@ -19,16 +20,11 @@ Used by [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e4
 npm install blo
 ```
 
-```ts
-import { blo } from "blo";
-
-img.src = blo("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
-```
-
 ### React
 
 ```tsx
-<img src={blo(address)} alt={address} />
+<img src={blo(address)}
+     alt={address} />
 ```
 
 ## Library Comparison
