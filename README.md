@@ -12,7 +12,6 @@
 - **[0.73 kB](#library-comparison)** gzipped for `blo()`, with zero dependencies.
 - **[~300k icons/sec in Chrome](#benchmark)**.
 - Sharp SVGs at any size.
-- [TypeScript definitions](./src/types.ts) included.
 - Works in browsers, Bun and Node.js.
 
 ## Getting Started
