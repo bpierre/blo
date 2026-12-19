@@ -9,36 +9,16 @@
 
 ## Features
 
-- 🐥 **Small**: **[0.73 kB](#library-comparison)** gzipped for `blo()`.
-- 💥 **Fast**: **[~300k icons/sec in Chrome](#benchmark)**.
-- 🔍 **Optimized**: Leverages SVG to generate compact and sharp images at any size.
-- 💆 **Simple**: Focuses on Ethereum identicons only, allowing for a simpler API.
-- 🗂 **Typed**: Ships with [TypeScript definitions](#types).
-- 👫 **Universal**: Compatible with browsers, [Bun](https://bun.sh/), and [Node.js](http://nodejs.org/).
-- ☁️ **Standalone**: Zero dependencies.
-
-## Library Comparison
-
-| Library                               | Operations/sec[^1] | Size                                                                                                       | Types                                        | Environment[^2]                                | Rendering |
-| ------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------- | --------: |
-| <b>blo</b>                            |         💥 332,047 | [![](https://img.shields.io/badge/0.73kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)[^3]                  | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>blo/wasm (experimental)</nobr>  |       💥💥 1,376,761 | [![](https://img.shields.io/badge/3.47kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>ethereum-blockies-base64</nobr> |              2,250 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
-| <nobr>blockies-react-svg</nobr>       |             76,124 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
-| <nobr>@download/blockies</nobr>       |              1,187 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%40download%2Fblockies)   | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>blockies-ts</nobr>              |              1,200 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>react-blockies</nobr>           |              1,172 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
-
-[^1]: Median throughput in desktop Chrome. See the [benchmark](#benchmark) for the setup and raw results.
-[^2]: The term “all” refers to libraries that are framework agnostic and that run in browsers, Bun and Node.js.
-[^3]: Gzipped after esbuild minification of `blo` (JS) or `blo` and `init` (Wasm).
+- **[0.73 kB](#library-comparison)** gzipped for `blo()`, with zero dependencies.
+- **[~300k icons/sec in Chrome](#benchmark)**.
+- Sharp SVGs at any size.
+- [TypeScript definitions](./src/types.ts) included.
+- Works in browsers, Bun and Node.js.
 
 ## Getting Started
 
 ```sh
-npm i -S blo
-pnpm add blo
-yarn add blo
+npm i blo
 ```
 
 ```ts
@@ -47,20 +27,27 @@ import { blo } from "blo";
 img.src = blo("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
 ```
 
-### React / Vue / Others
-
-blo is fast enough to not require memoization or async rendering for common use cases.
+### React
 
 ```tsx
-function AddressIcon({ address }: { address: `0x${string}` }) {
-  return (
-    <img
-      alt={address}
-      src={blo(address)}
-    />
-  );
-}
+<img src={blo(address)} alt={address} />
 ```
+
+## Library Comparison
+
+| Library                               |        Icons/s[^1] | Size                                                                                                       | Types                                        | Environment[^2]                                | Rendering |
+| ------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------- | --------: |
+| <b>blo</b>                            |            332,047 | [![](https://img.shields.io/badge/0.73kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)[^3]                  | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>blo/wasm (experimental)</nobr>  |          1,376,761 | [![](https://img.shields.io/badge/3.47kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
+| <nobr>ethereum-blockies-base64</nobr> |              2,250 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
+| <nobr>blockies-react-svg</nobr>       |             76,124 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
+| <nobr>@download/blockies</nobr>       |              1,187 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%40download%2Fblockies)   | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>blockies-ts</nobr>              |              1,200 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
+| <nobr>react-blockies</nobr>           |              1,172 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
+
+[^1]: Median [data URI generation speed](#benchmark) in desktop Chrome.
+[^2]: “All” means browsers, Bun and Node.js, with no framework required.
+[^3]: Gzipped after esbuild minification of `blo` (JS) or `blo` and `init` (Wasm).
 
 ## API
 
@@ -68,18 +55,7 @@ function AddressIcon({ address }: { address: `0x${string}` }) {
 <summary><b><code>blo(address: Address, size = 64): string</code></b></summary>
 <br>
 
-Get a data URI string representing the identicon as an SVG image.
-
-Pass `size` as a number of pixels or resize the `img` element directly.
-
-Example:
-
-```ts
-import { blo } from "blo";
-
-img.src = blo(address); // size inside the SVG defaults to 64px
-img2.src = blo(address, 24); // set it to 24px
-```
+Returns an SVG data URI for `img.src`. Pass a size in pixels or resize the image with CSS.
 
 </details>
 
@@ -87,7 +63,7 @@ img2.src = blo(address, 24); // set it to 24px
 <summary><b><code>bloSvg(address: Address, size = 64): string</code></b></summary>
 <br>
 
-Same as above except it returns the SVG code instead of a data URI string.
+Returns the SVG markup. The size is in pixels.
 
 </details>
 
@@ -95,62 +71,47 @@ Same as above except it returns the SVG code instead of a data URI string.
 <summary><b><code>bloImage(address: Address): BloImage</code></b></summary>
 <br>
 
-Get a `BloImage` data structure that can be used to render the image in different formats.
+Returns the [left half of the grid and the color palette](./src/types.ts). Mirror the grid to draw the right half.
+The [Bun](./demos/bun) and [Node.js](./demos/node) demos draw icons in the terminal.
 
-Check the [Bun](./demos/bun/index.ts) and [Node](./demos/node/index.js) demos to see usage examples.
+<img width="400" src="https://github.com/bpierre/blo/assets/36158/a7c86d01-f003-49d7-8f9e-93097b502872" alt="Ethereum identicon rendered in the terminal">
 
 </details>
 
 ## Experimental Wasm
 
-An experimental Rust/Wasm version is available through `blo/wasm`, with the same
-`blo()`, `bloSvg()`, and `bloImage()` API:
+The [Wasm build](./experimental/wasm/README.md) has the same API and initializes automatically on first use.
 
 ```ts
 import { blo, init } from "blo/wasm";
 
-init(); // Optional: prepare Wasm synchronously ahead of the first call.
-img.src = blo("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
+init(); // Optional
+img.src = blo(address);
 ```
 
-The first call initializes automatically. The binary is embedded, so no `await`
-or separate download is needed. This version adds bundle and startup costs; see
-[the experiment](./experimental/wasm/README.md) for details and benchmarks.
+## Benchmark
 
-## Types
+Measured in Chrome 159 on Linux with an AMD Ryzen 7 PRO 7840U. Median of nine samples per library, measuring 128×128 data URI generation.
 
-The library ships with TypeScript types included.
+[Raw results](./benchmark/browser/chrome-results.json) · [Run the benchmark](./benchmark/browser)
 
-```ts
-// BloImage contains the data needed to render an icon.
-export type BloImage = [BloImageData, Palette];
+## FAQ
 
-// 4x8 grid of the image left side, as 32 PaletteIndex items.
-// The right side is omitted as it's a mirror of the left side.
-export type BloImageData = Uint8Array;
+### Does blo use the same algorithm as Etherscan and MetaMask?
 
-// Colors used by a given icon.
-export type Palette = [
-  Hsl, // background
-  Hsl, // color
-  Hsl, // spot
-];
+Yes.
 
-// Points to one of the three Palette colors.
-export type PaletteIndex =
-  | 0 // background
-  | 1 // color
-  | 2; // spot
+### Can I pass an ENS name?
 
-// A color in the HSL color space.
-// [0]: 0-360 (hue)
-// [1]: 0-100 (saturation)
-// [2]: 0-100 (lightness)
-export type Hsl = Uint16Array;
+Resolve the name first, then pass the address to `blo()`.
 
-// An Ethereum address.
-export type Address = `0x${string}`;
-```
+### Can I use other inputs?
+
+You can use other strings as seeds. In TypeScript, prefix them with `0x` to match the `Address` type.
+
+### Why blo?
+
+It’s short for [blockies](https://github.com/ethereum/blockies).
 
 ## Acknowledgements
 
@@ -158,66 +119,9 @@ export type Address = `0x${string}`;
 - This README style was heavily inspired by [colord](https://github.com/omgovich/colord).
 - The visual was made in collaboration with [@dizzypaty](https://twitter.com/dizzypaty) 💖.
 
-## FAQ
+## Contributing
 
-### Does it follow the exact same algorithm as Etherscan, MetaMask and others?
-
-Yes.
-
-### Does it work with ENS names?
-
-No it only works with Ethereum addresses, but you can resolve the ENS name to an address (e.g. with [wagmi](https://wagmi.sh/core/actions/fetchEnsAddress)) and pass the result to blo.
-
-### Can blo render other formats than SVG?
-
-You can render to any format you want by using the `bloImage()` function, which returns a data structure (see [API](#api) above). Check out the [Bun](./demos/bun) and [Node](./demos/node) demos for examples of rendering an identicon in the terminal.
-
-<img width="400" src="https://github.com/bpierre/blo/assets/36158/a7c86d01-f003-49d7-8f9e-93097b502872" alt="Ethereum identicon rendered in the terminal">
-
-### Can it be used to generate other types of identicons?
-
-blo only focuses on the Ethereum identicons algorithm but you can use it with any data, just prefix it with `0x` to fulfill the expected `Address` type if you are using TypeScript.
-
-### Why is it named blo?
-
-blo is short for blockies, which is the name of [the original library](https://github.com/ethereum/blockies) it is based on.
-
-## Benchmark
-
-The [library comparison](#library-comparison) ran in Google Chrome 159.0.8154.112
-on Linux x64 with an AMD Ryzen 7 PRO 7840U. Vite 8.4.4 bundled all seven
-libraries for the benchmark. Each library generates a 128×128 data URI
-from an 8×8 grid. The browser runner measures generation and consumes each result.
-Address generation, Wasm initialization, and displaying the icons happen outside
-the timed batches. The [Chrome results](./benchmark/browser/chrome-results.json)
-include all nine sample timings and output checksums for each library.
-
-To reproduce, follow the [browser benchmark setup](./benchmark/browser), run
-`pnpm run bench:browser`, and open http://127.0.0.1:5174 in Chrome. Select **9**
-samples, keep the minimum at **1000** calls per sample, and click **Run all**.
-**Sample** shows the same address across all libraries and changes after each sample.
-**Example** stays fixed. Hover over either icon to see its address.
-
-For the Bun comparison, run `pnpm --dir benchmark bench` after building the package.
-
-## Development
-
-To build from source, install Node.js, pnpm and stable Rust. Run these commands
-from the repository root.
-
-```sh
-rustup target add wasm32-unknown-unknown
-pnpm install --frozen-lockfile
-pnpm test
-```
-
-`pnpm test` builds both package entries, checks their outputs and initialization,
-and tests the browser benchmark runner and website. With the local `v2.1.0` tag
-available, run `pnpm test:baseline` after the build to compare against that release.
-
-For the website, install Bun and run `pnpm site:dev` or `pnpm site:build`.
-The [benchmark setup](./benchmark/browser) installs the additional dependencies
-needed for `pnpm check:tooling`.
+[Build, test and run blo locally](./CONTRIBUTING.md).
 
 ## License
 

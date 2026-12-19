@@ -1,6 +1,6 @@
 # blo with React
 
-[Build blo locally](../../README.md#development), then run these commands from `demos/react`.
+[Build blo locally](../../CONTRIBUTING.md#build), then run these commands from `demos/react`.
 
 ```sh
 pnpm install

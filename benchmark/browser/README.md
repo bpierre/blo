@@ -29,6 +29,12 @@ The JSON export includes Wasm initialization time and native base64 availability
 The adapter uses native byte-to-base64 encoding when available and the Wasm
 encoder otherwise. No CDN is needed.
 
+To repeat the [README comparison](../../README.md#benchmark), select **9** samples
+and a minimum of **1000** calls per sample. Click **Run all** and keep Chrome in
+the foreground. The [published results](./chrome-results.json) come from the
+second of three runs on Chrome 159.0.8154.112 with Vite 8.4.4. That run had the
+median throughput for both blo builds.
+
 Use each row's **Run** button, or **Run all**. Select minimum calls per sample and
 sample count underneath. The runner calibrates actual call counts to target
 250 ms of generation per sample, so fast implementations aren't compared using
