@@ -19,6 +19,8 @@ function colorPath(random: Random): string {
 }
 
 export function svg(address: Address, size: number): string {
+  // The size is interpolated directly into two quoted SVG attributes.
+  if (typeof size !== "number") throw new TypeError("Expected a numeric size");
   const random = new Random(address);
   // Keep image()'s draw order: main color, background, spot, then the pixels.
   const color = colorPath(random);

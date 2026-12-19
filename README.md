@@ -70,7 +70,7 @@ function AddressIcon({ address }: { address: `0x${string}` }) {
 
 Get a data URI string representing the identicon as an SVG image.
 
-The `size` paramater shouldn’t usually be needed, as the image will stay sharp no matter what the size of the `img` element is.
+Pass `size` as a number of pixels or resize the `img` element directly.
 
 Example:
 

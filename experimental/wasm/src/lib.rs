@@ -149,12 +149,17 @@ fn svg(image: &Image, size: &[u8], output: &mut [u8]) -> usize {
 
 const BASE64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
+const URI_PREFIX: &[u8] = b"data:image/svg+xml;base64,";
+
+const fn uri_len(svg_len: usize) -> usize {
+    URI_PREFIX.len() + svg_len.div_ceil(3) * 4
+}
+
 fn data_uri(input: &[u8], output: &mut [u8]) -> usize {
-    const PREFIX: &[u8] = b"data:image/svg+xml;base64,";
-    output[..PREFIX.len()].copy_from_slice(PREFIX);
-    let len = PREFIX.len() + input.len().div_ceil(3) * 4;
+    output[..URI_PREFIX.len()].copy_from_slice(URI_PREFIX);
+    let len = uri_len(input.len());
     let mut chunks = input.chunks_exact(3);
-    let mut groups = output[PREFIX.len()..len].chunks_exact_mut(4);
+    let mut groups = output[URI_PREFIX.len()..len].chunks_exact_mut(4);
     for (chunk, group) in chunks.by_ref().zip(groups.by_ref()) {
         let a = chunk[0] as usize;
         let b = chunk[1] as usize;
@@ -189,7 +194,16 @@ fn data_uri(input: &[u8], output: &mut [u8]) -> usize {
 const SEED_CAPACITY: usize = 65536;
 const SIZE_CAPACITY: usize = 32;
 const SVG_CAPACITY: usize = 1536;
-const URI_CAPACITY: usize = 25 + SVG_CAPACITY.div_ceil(3) * 4;
+const URI_CAPACITY: usize = uri_len(SVG_CAPACITY);
+
+#[test]
+fn full_svg_buffer_fits_in_data_uri() {
+    let mut output = [0; URI_CAPACITY];
+    let len = data_uri(&[0; SVG_CAPACITY], &mut output);
+    assert_eq!(len, output.len());
+    assert!(output.starts_with(URI_PREFIX));
+    assert_ne!(output[len - 1], 0);
+}
 
 static mut SEED: [u16; SEED_CAPACITY] = [0; SEED_CAPACITY];
 static mut SIZE: [u8; SIZE_CAPACITY] = [0; SIZE_CAPACITY];
