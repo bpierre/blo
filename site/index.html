@@ -36,7 +36,7 @@
       <div class="intro">
         <h1>Fast <span class="plus"><span class="sr">+</span><canvas width="8" height="8" aria-hidden="true"></canvas></span> Sharp<br>Ethereum Identicons</h1>
         <ul class="facts">
-          <li><b>Fast</b> <a href="#comparison">300k icons/s</a></li>
+          <li><b>Fast</b> <a href="#comparison">{{speed}} icons/s</a></li>
           <li><b>Small</b> <a href="https://bundlejs.com/?bundle&amp;q=blo" target="_blank" rel="noopener">783 bytes</a></li>
           <li><b>Simple</b> <a href="https://www.npmjs.com/package/blo?activeTab=dependencies" target="_blank" rel="noopener" title="Zero dependencies">0 deps</a></li>
           <li><b>Crisp</b> no blur, no seams</li>
@@ -66,9 +66,10 @@
           </button>
         </dd>
       </dl>
+      <p id="copy-status" role="status"></p>
       <section class="comparison" aria-labelledby="comparison">
         <h2 id="comparison">How fast is blo?</h2>
-        <p class="method">Time to render one million icons, <a href="https://github.com/bpierre/blo/blob/main/benchmark/browser/chrome-results.json" target="_blank" rel="noopener">measured in Chrome</a>.</p>
+        <p class="method">Estimated time to generate a million icons in <a href="https://github.com/bpierre/blo/blob/main/benchmark/browser/chrome-results.json" target="_blank" rel="noopener">Chrome</a>.</p>
         <ol id="rows" class="chart" aria-label="Estimated finish times for one million image data URIs">
           <!-- rows -->
         </ol>

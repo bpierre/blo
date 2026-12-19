@@ -1,6 +1,6 @@
-import type { Address } from "blo";
-import { bloImage } from "blo/wasm";
+import { type Address, bloImage } from "blo";
 import { addressSequence } from "./addresses.ts";
+import { paintBlockie } from "./paint.ts";
 import { finishTime, iconGoal } from "./shared.ts";
 
 type Rgb = [number, number, number];
@@ -31,12 +31,16 @@ exampleAddress.title = exampleAddress.textContent ?? "";
 
 const managers = ["npm", "pnpm", "bun"];
 const manager = find("#manager", HTMLButtonElement);
+const copyStatus = find("#copy-status", HTMLParagraphElement);
+let copyRequest = 0;
 function cycleManager() {
   const index = (managers.indexOf(manager.textContent ?? "") + 1) % managers.length;
   const name = managers[index];
   const next = managers[(index + 1) % managers.length];
   manager.textContent = name;
   manager.title = "Switch to " + next;
+  copyRequest++;
+  copyStatus.textContent = "";
   find("#install-verb", HTMLSpanElement).textContent = name === "npm"
     ? "install"
     : "add";
@@ -46,10 +50,23 @@ manager.addEventListener("click", cycleManager);
 
 const copyTimers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
 async function copyExample(button: HTMLButtonElement) {
+  const request = ++copyRequest;
   const code = find("code", HTMLElement, button.parentElement ?? document);
-  await navigator.clipboard.writeText(code.textContent ?? "");
+  const text = code.textContent ?? "";
   const glyph = find("use", SVGUseElement, button);
   clearTimeout(copyTimers.get(button));
+  glyph.setAttribute("href", "#copy-glyph");
+  copyStatus.textContent = "";
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    if (request !== copyRequest) return;
+    // Clipboard access may be unavailable or denied. Leave the code selected.
+    getSelection()?.selectAllChildren(code);
+    copyStatus.textContent = "Clipboard unavailable. Copy the selected text manually.";
+    return;
+  }
+  if (request !== copyRequest) return;
   glyph.setAttribute("href", "#copied-glyph");
   copyTimers.set(
     button,
@@ -62,15 +79,15 @@ for (const button of document.querySelectorAll(".usage .copy")) {
   }
 }
 
-// The address is split into layout boxes, which selections serialize as line breaks:
-// join everything, then restore the one real break after the import.
-find(".usage-example", HTMLElement).addEventListener("copy", (event) => {
+// The DOM range preserves the real newline and ignores layout breaks in the address.
+const usageExample = find(".usage-example", HTMLElement);
+usageExample.addEventListener("copy", (event) => {
+  const selection = getSelection();
+  if (!event.clipboardData || selection?.rangeCount !== 1) return;
+  const range = selection.getRangeAt(0);
+  if (!usageExample.contains(range.commonAncestorContainer)) return;
   event.preventDefault();
-  const text = String(getSelection()).replace(/\s*\n\s*/g, "").replace(
-    "from \"blo\"",
-    "from \"blo\"\n",
-  ).trim();
-  event.clipboardData?.setData("text/plain", text);
+  event.clipboardData.setData("text/plain", range.toString());
 });
 
 const wall = find("#wall", HTMLCanvasElement);
@@ -79,34 +96,11 @@ let columns = 0;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const wallVeil = getComputedStyle(wall).getPropertyValue("--wall-veil");
 
-function paintBlockie(
-  ctx: CanvasRenderingContext2D,
-  address: Address,
-  left: number,
-  top: number,
-) {
-  const [pixels, palette] = bloImage(address);
-  for (const [index, [h, s, l]] of palette.entries()) {
-    ctx.fillStyle = `hsl(${h} ${s}% ${l}%)`;
-    if (index === 0) {
-      ctx.fillRect(left, top, 8, 8);
-      continue;
-    }
-    for (let i = 0; i < pixels.length; i++) {
-      if (pixels[i] !== index) continue;
-      const x = i % 4;
-      const y = Math.floor(i / 4);
-      ctx.fillRect(left + x, top + y, 1, 1);
-      ctx.fillRect(left + 7 - x, top + y, 1, 1);
-    }
-  }
-}
-
 function drawTile(address: Address, tileIndex: number) {
   const left = tileIndex % columns * 8;
   const top = Math.floor(tileIndex / columns) * 8;
   addresses[tileIndex] = address;
-  paintBlockie(ctx, address, left, top);
+  paintBlockie(ctx, bloImage(address), left, top);
   if (tileIndex !== activeTile && !stopTimes.has(tileIndex)) {
     ctx.fillStyle = wallVeil;
     ctx.fillRect(left, top, 8, 8);
@@ -247,7 +241,7 @@ function updatePrintColumns() {
 function stamp(row: Row, sample: number, x: number) {
   const [address] = addressSequence(sample + 1)(1);
   row.print.setTransform(printScale, 0, 0, printScale, x, 0);
-  paintBlockie(row.print, address, 0, 0);
+  paintBlockie(row.print, bloImage(address), 0, 0);
 }
 
 function printProgress(row: Row, progress: number, sample: number) {
@@ -267,6 +261,7 @@ function showProgress(seconds: number) {
   // Sample the projected work on a 60 Hz clock, even on higher-refresh displays.
   const markerSeconds = Math.floor(seconds * markerFps) / markerFps;
   for (const row of rows) {
+    if (row.lastCount === iconGoal && seconds >= row.duration) continue;
     const progress = Math.min(1, seconds / row.duration);
     const generated = Math.floor(progress * iconGoal);
     const count = countFormat.format(generated)
@@ -361,6 +356,7 @@ const plusShape = ["0000", "0001", "0001", "0111", "0111", "0001", "0001", "0000
 const plusSpotChance = 0.35;
 const plusContext = context2d(find(".plus canvas", HTMLCanvasElement));
 let plusFrame = 0;
+let plusVisible = false;
 
 function hslToRgb(h: number, s: number, l: number): Rgb {
   const a = s * Math.min(l, 1 - l);
@@ -433,12 +429,15 @@ function animatePlus(now: number) {
 
 function updatePlus() {
   cancelAnimationFrame(plusFrame);
-  if (!reducedMotion.matches && !document.hidden) {
+  if (plusVisible && !reducedMotion.matches && !document.hidden) {
     plusFrame = requestAnimationFrame(animatePlus);
   }
 }
 
 paintPlus();
-updatePlus();
+new IntersectionObserver(([entry]) => {
+  plusVisible = entry.isIntersecting;
+  updatePlus();
+}).observe(plusContext.canvas);
 reducedMotion.addEventListener("change", updatePlus);
 document.addEventListener("visibilitychange", updatePlus);
