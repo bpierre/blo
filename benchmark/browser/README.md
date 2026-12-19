@@ -77,3 +77,17 @@ Changing Rust, TypeScript, or dependency versions requires rerunning the command
 to rebuild. HTML and CSS edits need only a reload. The
 all-library CLI benchmark in `benchmark/index.ts` uses the same adapters and image size. The separate
 Rust/Wasm CLI experiment still benchmarks all three Blo APIs.
+
+## Bundle sizes
+
+The [comparison](../../README.md#library-comparison) measures each public import
+in a separate browser bundle. We used esbuild 0.28.2 with `bundle: true`,
+`minify: true`, `format: "esm"` and `external: ["react"]`, then counted the bytes
+from Node’s `gzipSync` at its default level.
+
+The entry files re-export `blo` from `blo`, `blo` and `init` from `blo/wasm`,
+`createIcon` from `@download/blockies`, `create` from `blockies-ts`, or the default
+export of each remaining package.
+
+For React libraries, size covers the public component. The speed test calls the
+underlying generator directly.

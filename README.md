@@ -1,18 +1,17 @@
 <div align="center">
 <img width="860" alt="blo" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa">
-  <br><strong>blo</strong> is a small and fast library to generate Ethereum identicons.
+  <br><strong>blo</strong> turns Ethereum addresses into sharp SVG identicons.
   <br><a href="https://blo.bpier.re">blo.bpier.re</a>
   <br><br>
 </div>
 
 <p align=center><a href="https://www.npmjs.com/package/blo"><img src="https://img.shields.io/npm/v/blo?colorB=007ec6" alt="npm version"></a> <a href="https://bundlejs.com/?q=blo"><img src="https://deno.bundlejs.com/badge?q=blo" alt="Bundle size"></a> <a href="https://github.com/bpierre/blo/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/blo?colorB=007ec6" alt="License: MIT"></a></p>
 
-## Features
-
-- **[0.73 kB](#library-comparison)** gzipped for `blo()`, with zero dependencies.
+- **[730 bytes](#library-comparison)** gzipped for `blo()`, with zero dependencies.
 - **[~300k icons/sec in Chrome](#benchmark)**.
-- Sharp SVGs at any size.
-- Works in browsers, Bun and Node.js.
+- Works in browsers, Bun and Node.js. No DOM required.
+
+Used by [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e499e13b7244459e4286a75305c9fc833266a/packages/design-system-react/src/components/temp-components/Blockies/Blockies.tsx#L13), [Safe](https://github.com/safe-global/safe-wallet-monorepo/blob/00626fe252b3c9fb28c7e0b409abee39a179e1c6/packages/views/src/components/common/Identicon/index.tsx#L19) and [Aave](https://github.com/aave/interface/blob/605f189cf9067139429f2902352e97b712690882/src/components/UserDisplay.tsx#L36).
 
 ## Getting Started
 
@@ -34,19 +33,20 @@ img.src = blo("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
 
 ## Library Comparison
 
-| Library                               |        Icons/s[^1] | Size                                                                                                       | Types                                        | Environment[^2]                                | Rendering |
-| ------------------------------------- | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------- | --------: |
-| <b>blo</b>                            |            332,047 | [![](https://img.shields.io/badge/0.73kB-6ead0a)](https://bundlejs.com/?bundle&q=blo)[^3]                  | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>blo/wasm (experimental)</nobr>  |          1,376,761 | [![](https://img.shields.io/badge/3.47kB-ee4433)](./experimental/wasm/README.md)[^3]                       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/all-6ead0a)   |       SVG |
-| <nobr>ethereum-blockies-base64</nobr> |              2,250 | [![](https://img.shields.io/badge/2.75kB-ee4433)](https://bundlejs.com/?bundle&q=ethereum-blockies-base64) | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/all-6ead0a)   |       PNG |
-| <nobr>blockies-react-svg</nobr>       |             76,124 | [![](https://img.shields.io/badge/4.00kB-ee4433)](https://bundlejs.com/?bundle&q=blockies-react-svg)       | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/react-ee4433) |       SVG |
-| <nobr>@download/blockies</nobr>       |              1,187 | [![](https://img.shields.io/badge/0.67kB-6ead0a)](https://bundlejs.com/?bundle&q=%40download%2Fblockies)   | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>blockies-ts</nobr>              |              1,200 | [![](https://img.shields.io/badge/1.31kB-6ead0a)](https://bundlejs.com/?bundle&q=blockies-ts)              | ![](https://img.shields.io/badge/yes-6ead0a) | ![](https://img.shields.io/badge/dom-ee4433)   |    Canvas |
-| <nobr>react-blockies</nobr>           |              1,172 | [![](https://img.shields.io/badge/4.72kB-ee4433)](https://bundlejs.com/?bundle&q=react-blockies)           | ![](https://img.shields.io/badge/no-ee4433)  | ![](https://img.shields.io/badge/react-ee4433) |    Canvas |
+In our [Chrome benchmark](#benchmark), `blo()` generated **4.4× as many icons per second** as the next fastest JavaScript library tested.
 
-[^1]: Median [data URI generation speed](#benchmark) in desktop Chrome.
-[^2]: “All” means browsers, Bun and Node.js, with no framework required.
-[^3]: Gzipped after esbuild minification of `blo` (JS) or `blo` and `init` (Wasm).
+| Library                                       |     Icons/s | 1M icons[^1] |  Gzip[^2] | Output       |
+| --------------------------------------------- | ----------: | -----------: | --------: | ------------ |
+| **blo**                                       | **332,047** |   **3.01 s** | **730 B** | SVG          |
+| [blo/wasm](#experimental-wasm) (experimental) |   1,376,761 |       0.73 s |   3,470 B | SVG          |
+| blockies-react-svg                            |      76,124 |      13.14 s |   1,095 B | SVG          |
+| ethereum-blockies-base64                      |       2,250 |       7m 24s |   2,761 B | PNG          |
+| blockies-ts                                   |       1,200 |      13m 54s |   1,272 B | PNG (Canvas) |
+| @download/blockies                            |       1,187 |       14m 3s |     658 B | PNG (Canvas) |
+| react-blockies                                |       1,172 |      14m 13s |   2,310 B | PNG (Canvas) |
+
+[^1]: Estimated time to generate one million data URIs at the measured rate, excluding display time.
+[^2]: Minified with esbuild and gzipped, excluding React. See [how we measured size](./benchmark/browser/README.md#bundle-sizes).
 
 ## API
 
