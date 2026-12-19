@@ -78,6 +78,7 @@ h2 { font-size: 19px; line-height: 1.3; text-wrap: balance; }
 }
 #manager { min-height: 24px; text-decoration: underline; text-underline-offset: .2em; }
 .usage .copy { min-height: 44px; }
+#copy-status:not(:empty) { padding: 8px var(--pad); background: var(--tint); font-size: 12px; }
 .comparison { font-variant-numeric: tabular-nums; }
 #replay { width: 44px; min-height: 44px; }
 .facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }

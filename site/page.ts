@@ -42,8 +42,15 @@ function renderRows() {
 
 export async function renderPage() {
   const template = await readFile(new URL("./index.html", import.meta.url), "utf8");
+  const blo = report.results.find(({ name }) => name === "blo");
+  if (!blo) throw new Error("Missing blo benchmark result");
+  const speed = new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumSignificantDigits: 1,
+  }).format(blo.ops).toLowerCase();
   return template
     .replaceAll("{{version}}", version)
+    .replace("{{speed}}", speed)
     .replace("<!-- rows -->", renderRows())
     .replace(
       "<!-- style -->",
