@@ -35,15 +35,15 @@ img.src = blo("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
 
 In our [Chrome benchmark](#benchmark), `blo()` generated **4.4× as many icons per second** as the next fastest JavaScript library tested.
 
-| Library                                       | Time for 1M icons[^1] |  Gzip[^2] | Output       |
-| --------------------------------------------- | --------------------: | --------: | ------------ |
-| **blo**                                       |            **3.01 s** | **730 B** | SVG          |
-| [blo/wasm](#experimental-wasm) (experimental) |                0.73 s |   3,470 B | SVG          |
-| blockies-react-svg                            |               13.14 s |   1,095 B | SVG          |
-| ethereum-blockies-base64                      |                7m 24s |   2,761 B | PNG          |
-| blockies-ts                                   |               13m 54s |   1,272 B | PNG (Canvas) |
-| @download/blockies                            |                14m 3s |     658 B | PNG (Canvas) |
-| react-blockies                                |               14m 13s |   2,310 B | PNG (Canvas) |
+| Library                                       | Time for 1M icons[^1] |  Gzip[^2] | Output       | Requires    |
+| --------------------------------------------- | --------------------: | --------: | ------------ | ----------- |
+| **blo**                                       |            **3.01 s** | **730 B** | SVG          | JS only     |
+| [blo/wasm](#experimental-wasm) (experimental) |                0.73 s |   3,470 B | SVG          | JS + Wasm   |
+| blockies-react-svg                            |               13.14 s |   1,095 B | SVG          | React       |
+| ethereum-blockies-base64                      |                7m 24s |   2,761 B | PNG          | JS only     |
+| blockies-ts                                   |               13m 54s |   1,272 B | PNG (Canvas) | DOM         |
+| @download/blockies                            |                14m 3s |     658 B | PNG (Canvas) | DOM         |
+| react-blockies                                |               14m 13s |   2,310 B | PNG (Canvas) | React + DOM |
 
 [^1]: Estimated time to generate one million data URIs at the measured rate, excluding display time.
 [^2]: Minified with esbuild and gzipped, excluding React. See [how we measured size](./benchmark/browser/README.md#bundle-sizes).
