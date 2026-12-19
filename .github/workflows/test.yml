@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The parity suite rebuilds the v2.1.0 tag.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm test:baseline
+      - run: bun site/build.ts
+      - run: pnpm --dir benchmark install --frozen-lockfile --ignore-scripts
+      - run: pnpm check:tooling
+      - run: node --import tsx benchmark/browser/build.ts

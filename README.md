@@ -199,6 +199,25 @@ samples, keep the minimum at **1000** calls per sample, and click **Run all**.
 
 For the Bun comparison, run `pnpm --dir benchmark bench` after building the package.
 
+## Development
+
+To build from source, install Node.js, pnpm and stable Rust. Run these commands
+from the repository root.
+
+```sh
+rustup target add wasm32-unknown-unknown
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+`pnpm test` builds both package entries, checks their outputs and initialization,
+and tests the browser benchmark runner and website. With the local `v2.1.0` tag
+available, run `pnpm test:baseline` after the build to compare against that release.
+
+For the website, install Bun and run `pnpm site:dev` or `pnpm site:build`.
+The [benchmark setup](./benchmark/browser) installs the additional dependencies
+needed for `pnpm check:tooling`.
+
 ## License
 
 [MIT](./LICENSE)

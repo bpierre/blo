@@ -4,5 +4,5 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true
   },
-  "include": ["addresses.ts", "app.ts", "page.ts", "shared.ts"]
+  "include": ["addresses.ts", "app.ts", "page.ts", "page.test.ts", "shared.ts"]
 }
