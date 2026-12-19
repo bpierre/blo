@@ -29,6 +29,12 @@ The JSON export includes Wasm initialization time and native base64 availability
 The adapter uses native byte-to-base64 encoding when available and the Wasm
 encoder otherwise. No CDN is needed.
 
+To repeat the [README comparison](../../README.md#benchmark), select **9** samples
+and a minimum of **1000** calls per sample. Click **Run all** and keep Chrome in
+the foreground. The [published results](./chrome-results.json) come from the
+second of three runs on Chrome 159.0.8154.112 with Vite 8.4.4. That run had the
+median throughput for both blo builds.
+
 Use each row's **Run** button, or **Run all**. Select minimum calls per sample and
 sample count underneath. The runner calibrates actual call counts to target
 250 ms of generation per sample, so fast implementations aren't compared using
@@ -71,3 +77,17 @@ Changing Rust, TypeScript, or dependency versions requires rerunning the command
 to rebuild. HTML and CSS edits need only a reload. The
 all-library CLI benchmark in `benchmark/index.ts` uses the same adapters and image size. The separate
 Rust/Wasm CLI experiment still benchmarks all three Blo APIs.
+
+## Bundle sizes
+
+The [comparison](../../README.md#library-comparison) measures each public import
+in a separate browser bundle. We used esbuild 0.28.2 with `bundle: true`,
+`minify: true`, `format: "esm"` and `external: ["react"]`, then counted the bytes
+from Node’s `gzipSync` at its default level.
+
+The entry files re-export `blo` from `blo`, `blo` and `init` from `blo/wasm`,
+`createIcon` from `@download/blockies`, `create` from `blockies-ts`, or the default
+export of each remaining package.
+
+For React libraries, size covers the public component. The speed test calls the
+underlying generator directly.

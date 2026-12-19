@@ -1,6 +1,6 @@
 # blo with Node.js
 
-[Build blo locally](../../README.md#development), then run these commands from `demos/node`.
+[Build blo locally](../../CONTRIBUTING.md#build), then run these commands from `demos/node`.
 
 ```sh
 pnpm install

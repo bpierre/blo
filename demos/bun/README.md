@@ -1,6 +1,6 @@
 # blo with Bun
 
-[Build blo locally](../../README.md#development), then run these commands from `demos/bun`.
+[Build blo locally](../../CONTRIBUTING.md#build), then run these commands from `demos/bun`.
 
 ```sh
 bun install
