@@ -17,7 +17,7 @@
 ## Getting Started
 
 ```sh
-npm i blo
+npm install blo
 ```
 
 ```ts
