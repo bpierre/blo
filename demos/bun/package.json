@@ -6,6 +6,6 @@
     "start": "bun index.ts"
   },
   "dependencies": {
-    "blo": "latest"
+    "blo": "link:../.."
   }
 }

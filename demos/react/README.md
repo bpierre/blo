@@ -1,13 +1,8 @@
-# blo demo
+# blo with React
 
-Install dependencies:
+[Build blo locally](../../README.md#development), then run these commands from `demos/react`.
 
-```bash
+```sh
 pnpm install
-```
-
-Run:
-
-```bash
-pnpm start
+pnpm dev
 ```

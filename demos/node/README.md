@@ -1,22 +1,8 @@
-# blo with Node
+# blo with Node.js
 
-Build the library if not done already:
+[Build blo locally](../../README.md#development), then run these commands from `demos/node`.
 
-```bash
-cd ../..
+```sh
 pnpm install
-pnpm build
-cd -
-```
-
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-Run:
-
-```bash
 pnpm start
 ```

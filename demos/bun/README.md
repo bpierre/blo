@@ -1,22 +1,8 @@
 # blo with Bun
 
-Build the library if not done already:
+[Build blo locally](../../README.md#development), then run these commands from `demos/bun`.
 
-```bash
-cd ../..
-pnpm install
-pnpm build
-cd -
-```
-
-Install dependencies:
-
-```bash
+```sh
 bun install
-```
-
-Run:
-
-```bash
 bun start
 ```
