@@ -6,8 +6,6 @@
     "moduleResolution": "NodeNext",
     "rootDir": "./src",
     "isolatedModules": true,
-    "esModuleInterop": false,
-    "allowSyntheticDefaultImports": false,
     "sourceMap": true,
     "skipLibCheck": true,
     "strict": true,

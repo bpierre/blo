@@ -6,8 +6,6 @@
     "rootDir": ".",
     "noEmit": true,
     "lib": ["ES2021", "DOM", "DOM.Iterable"],
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "types": [
       "node"
     ],

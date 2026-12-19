@@ -43,14 +43,14 @@
     "bench:wasm": "pnpm run build && node --import tsx experimental/wasm/bench.ts",
     "bench:browser": "pnpm run build && node --import tsx benchmark/browser/build.ts && node --import tsx benchmark/browser/server.ts",
     "check:tooling": "tsc --project tsconfig.tooling.json",
-    "check:site": "bunx -p typescript@7 tsc --project site/tsconfig.json",
+    "check:site": "tsc --project site/tsconfig.json",
     "test:benchmark": "node --import tsx benchmark/browser/runner-test.ts",
     "test:baseline": "node --import tsx experimental/baseline/build.ts && node --import tsx experimental/baseline/test.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.13.13",
-    "tsx": "^4.23.15",
-    "typescript": "^5.8.2",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vite": "^6.2.3"
   }
 }

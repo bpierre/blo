@@ -56,6 +56,7 @@ writeFileSync(
 );
 execFileSync(process.execPath, [
   "node_modules/typescript/bin/tsc",
+  "--ignoreConfig",
   "--target",
   "ES2021",
   "--module",
