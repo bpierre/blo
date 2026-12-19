@@ -6,19 +6,16 @@
     "bench": "bun libraries-test.ts && bun index.ts"
   },
   "devDependencies": {
-    "esbuild": "^0.25.1"
+    "esbuild": "^0.28.2"
   },
   "dependencies": {
     "@download/blockies": "^1.0.3",
-    "@types/react": "^19.0.12",
-    "@types/react-dom": "^19.0.4",
     "blo": "link:..",
     "blockies-react-svg": "^0.0.13",
     "blockies-ts": "^1.0.0",
-    "canvas": "^3.1.0",
+    "canvas": "^3.2.5",
     "ethereum-blockies-base64": "^1.0.2",
-    "rand-seed": "^2.1.7",
-    "react-blockies": "^1.4.1",
-    "typescript": "^5.4.4"
+    "react": "^19.3.1",
+    "react-blockies": "^1.4.1"
   }
 }
