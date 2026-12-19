@@ -1,15 +1,8 @@
-import {
-  calibrate,
-  init,
-  libraries,
-  measureSample,
-  SAMPLE_TARGET_MS,
-  samplePlan,
-} from "/libraries.js";
-import { addresses, addressSequence } from "/wasm/fixtures.js";
-import { median } from "/wasm/measure.js";
-
 import type { Address } from "blo";
+import { addresses, addressSequence } from "../../experimental/wasm/fixtures.js";
+import { median } from "../../experimental/wasm/measure.js";
+import { init, libraries } from "../libraries.js";
+import { calibrate, measureSample, SAMPLE_TARGET_MS, samplePlan } from "./runner.js";
 
 interface Result {
   name: string;

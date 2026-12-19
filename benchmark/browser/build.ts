@@ -1,40 +1,19 @@
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { build } from "vite";
 
-const require = createRequire(new URL("../package.json", import.meta.url));
-let build: typeof import("esbuild").build;
-try {
-  ({ build } = require("esbuild"));
-} catch {
-  throw new Error(
-    "Install benchmark dependencies first: pnpm --dir benchmark install",
-  );
-}
 await build({
-  entryPoints: [fileURLToPath(new URL("libraries.ts", import.meta.url))],
-  outfile: fileURLToPath(new URL("dist/libraries.js", import.meta.url)),
-  bundle: true,
-  format: "esm",
-  platform: "browser",
-  target: "es2021",
-  define: { "process.env.NODE_ENV": "\"production\"" },
-  minify: true,
-  legalComments: "eof",
-});
-await build({
-  entryPoints: {
-    app: fileURLToPath(new URL("app.ts", import.meta.url)),
-    "wasm/fixtures": fileURLToPath(
-      new URL("../../experimental/wasm/fixtures.ts", import.meta.url),
-    ),
-    "wasm/measure": fileURLToPath(
-      new URL("../../experimental/wasm/measure.ts", import.meta.url),
-    ),
+  // Keep the benchmark separate from the package build and its dist directory.
+  configFile: false,
+  root: import.meta.dirname,
+  publicDir: false,
+  build: {
+    target: "es2021",
+    rolldownOptions: {
+      input: join(import.meta.dirname, "app.ts"),
+      output: {
+        entryFileNames: "app.js",
+        comments: { legal: true },
+      },
+    },
   },
-  outdir: fileURLToPath(new URL("dist/", import.meta.url)),
-  bundle: false,
-  format: "esm",
-  platform: "browser",
-  target: "es2021",
 });
-console.log("Browser comparison libraries and TypeScript scripts built.");

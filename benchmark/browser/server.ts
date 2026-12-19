@@ -5,24 +5,6 @@ const routes = new Map<string, readonly [URL, string]>([
   ["/", [new URL("index.html", import.meta.url), "text/html"]],
   ["/app.js", [new URL("dist/app.js", import.meta.url), "text/javascript"]],
   ["/style.css", [new URL("style.css", import.meta.url), "text/css"]],
-  ["/libraries.js", [
-    new URL("dist/libraries.js", import.meta.url),
-    "text/javascript",
-  ]],
-  ...["fixtures.js", "measure.js"].map((file) =>
-    [
-      `/wasm/${file}`,
-      [new URL(`dist/wasm/${file}`, import.meta.url), "text/javascript"],
-    ] as const
-  ),
-  ...["wasm", "wasm/adapter", "wasm/bytes", "index", "image", "svg", "random"].map((
-    name,
-  ) =>
-    [
-      `/package/${name}.js`,
-      [new URL(`../../dist/esm/${name}.js`, import.meta.url), "text/javascript"],
-    ] as const
-  ),
 ]);
 
 const port = Number(process.env.BLO_BENCH_PORT ?? 5174);

@@ -23,12 +23,11 @@ rustup target add wasm32-unknown-unknown
 pnpm run bench:browser
 ```
 
-Open **http://127.0.0.1:5174**. The command builds the current package and a
-browser bundle of all libraries. Both Blo rows use the built package entries,
-including the selected TS and Rust optimizations. Synchronous Wasm
-initialization is timed separately and included in exported results, together with
-native base64 availability. The current adapter uses native byte-to-base64 encoding
-when available and the Wasm encoder otherwise. No CDN is needed.
+Open **http://127.0.0.1:5174**. Vite bundles the benchmark and all
+seven libraries into one script. Both blo rows use the built package entries.
+The JSON export includes Wasm initialization time and native base64 availability.
+The adapter uses native byte-to-base64 encoding when available and the Wasm
+encoder otherwise. No CDN is needed.
 
 Use each row's **Run** button, or **Run all**. Select minimum calls per sample and
 sample count underneath. The runner calibrates actual call counts to target
