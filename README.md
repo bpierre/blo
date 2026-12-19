@@ -1,6 +1,6 @@
 # blo
 
-<a href="https://blo.bpier.re"><img align="right" width="36%" alt="Three Ethereum identicons. Visit the blo website" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa"></a>
+<a href="https://blo.bpier.re"><img align="right" width="36%" alt="Three Ethereum identicons. Visit the blo website" src="./.github/identicons.svg"></a>
 
 A tiny, extremely fast Ethereum identicon generator.
 
