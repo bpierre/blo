@@ -1,6 +1,6 @@
-# [blo](https://blo.bpier.re)
+# blo
 
-<img align="right" width="36%" alt="Three Ethereum identicons" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa">
+<a href="https://blo.bpier.re"><img align="right" width="36%" alt="Three Ethereum identicons. Visit the blo website" src="https://github.com/bpierre/blo/assets/36158/7ddc0bf0-076d-4c5a-8624-cc8646e4c5aa"></a>
 
 A tiny, extremely fast Ethereum identicon generator.
 
@@ -10,7 +10,6 @@ A tiny, extremely fast Ethereum identicon generator.
 - **Used by** [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e499e13b7244459e4286a75305c9fc833266a/packages/design-system-react/src/components/temp-components/Blockies/Blockies.tsx#L13), [Safe](https://github.com/safe-global/safe-wallet-monorepo/blob/00626fe252b3c9fb28c7e0b409abee39a179e1c6/packages/views/src/components/common/Identicon/index.tsx#L19), [Aave](https://github.com/aave/interface/blob/605f189cf9067139429f2902352e97b712690882/src/components/UserDisplay.tsx#L36) and [many more](https://github.com/bpierre/blo/network/dependents).
 
 ```ts
-import { blo } from "blo";
 img.src = blo(address);
 ```
 
@@ -20,11 +19,19 @@ img.src = blo(address);
 npm install blo
 ```
 
+```ts
+import { blo } from "blo";
+
+const address = "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045";
+const img = new Image();
+img.src = blo(address);
+document.body.append(img);
+```
+
 ### React
 
 ```tsx
-<img src={blo(address)}
-     alt={address} />
+<img src={blo(address)} alt={address} />
 ```
 
 ## Library Comparison
