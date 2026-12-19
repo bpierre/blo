@@ -8,8 +8,8 @@
 <p align=center><a href="https://www.npmjs.com/package/blo"><img src="https://img.shields.io/npm/v/blo?colorB=007ec6" alt="npm version"></a> <a href="https://bundlejs.com/?q=blo"><img src="https://deno.bundlejs.com/badge?q=blo" alt="Bundle size"></a> <a href="https://github.com/bpierre/blo/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/blo?colorB=007ec6" alt="License: MIT"></a></p>
 
 - **[730 bytes](#library-comparison)** gzipped, with zero dependencies.
-- **[~300k icons/sec in Chrome](#benchmark)**.
-- Works in browsers, Bun and Node.js. No DOM required.
+- Generates **[1,000 icons in ~3 ms](#benchmark)**.
+- Works in browsers, Bun and Node.js (no DOM required).
 
 Used by [MetaMask](https://github.com/MetaMask/metamask-design-system/blob/e15e499e13b7244459e4286a75305c9fc833266a/packages/design-system-react/src/components/temp-components/Blockies/Blockies.tsx#L13), [Safe](https://github.com/safe-global/safe-wallet-monorepo/blob/00626fe252b3c9fb28c7e0b409abee39a179e1c6/packages/views/src/components/common/Identicon/index.tsx#L19) and [Aave](https://github.com/aave/interface/blob/605f189cf9067139429f2902352e97b712690882/src/components/UserDisplay.tsx#L36).
 
