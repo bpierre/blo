@@ -7,7 +7,7 @@
 
 <p align=center><a href="https://www.npmjs.com/package/blo"><img src="https://img.shields.io/npm/v/blo?colorB=007ec6" alt="npm version"></a> <a href="https://bundlejs.com/?q=blo"><img src="https://deno.bundlejs.com/badge?q=blo" alt="Bundle size"></a> <a href="https://github.com/bpierre/blo/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/blo?colorB=007ec6" alt="License: MIT"></a></p>
 
-- **[730 bytes](#library-comparison)** gzipped for `blo()`, with zero dependencies.
+- **[730 bytes](#library-comparison)** gzipped, with zero dependencies.
 - **[~300k icons/sec in Chrome](#benchmark)**.
 - Works in browsers, Bun and Node.js. No DOM required.
 
